@@ -659,43 +659,62 @@
         }
 
         .btn-outline-secondary { 
-            border-color: #cbd5e1; 
-            color: #475569; 
+            border-color: #94a3b8; 
+            color: #1e293b; 
+            background: #ffffff;
+            font-weight: 600;
         }
         .btn-outline-secondary:hover { 
-            background: #f8fafc; 
-            color: #1e293b; 
-            border-color: #94a3b8; 
+            background: #f1f5f9; 
+            color: #0f172a; 
+            border-color: #64748b; 
         }
 
         .btn-outline-danger { 
-            border-color: #fca5a5; 
+            border-color: #ef4444; 
             color: #dc2626; 
+            background: #ffffff;
+            font-weight: 600;
         }
         .btn-outline-danger:hover { 
             background: #fef2f2; 
-            color: #b91c1c; 
-            border-color: #ef4444; 
+            color: #991b1b; 
+            border-color: #b91c1c; 
         }
 
         .btn-outline-warning { 
-            border-color: #fcd34d; 
-            color: #d97706; 
+            border-color: #d97706; 
+            color: #b45309; 
+            background: #ffffff;
+            font-weight: 600;
         }
         .btn-outline-warning:hover { 
             background: #fffbeb; 
-            color: #b45309; 
-            border-color: #f59e0b; 
+            color: #78350f; 
+            border-color: #b45309; 
         }
 
         /* ─── FORM CONTROLS DI DALAM KARTU ─── */
         .form-control, .form-select {
             border-radius: 12px;
-            border: 1.5px solid #e2e8f0;
+            border: 1.5px solid #cbd5e1;
             font-size: .88rem;
             padding: 9px 14px;
             transition: all .15s ease;
             background: #ffffff;
+            color: #0f172a;
+            font-weight: 500;
+        }
+
+        .form-control::placeholder,
+        textarea::placeholder,
+        input::placeholder {
+            color: #64748b;
+            opacity: 0.9;
+        }
+
+        .text-muted, small, .small {
+            color: #475569 !important;
         }
 
         .form-control:focus, .form-select:focus {
@@ -957,16 +976,18 @@
     html.dark-mode .table thead th {
         background: #162238 !important;
         background-color: #162238 !important;
-        color: #94a3b8 !important;
-        border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+        color: #e2e8f0 !important;
+        border-bottom-color: rgba(255, 255, 255, 0.12) !important;
+        font-weight: 700;
+        letter-spacing: .06em;
     }
     html.dark-mode .table tbody tr,
     html.dark-mode .table tbody tr td,
     html.dark-mode .table tbody tr th {
         background: transparent !important;
         background-color: transparent !important;
-        border-bottom-color: rgba(255, 255, 255, 0.06) !important;
-        color: #f1f5f9 !important;
+        border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+        color: #f8fafc !important;
     }
     html.dark-mode .table tbody tr td a {
         color: #60a5fa !important;
@@ -976,9 +997,15 @@
     }
     html.dark-mode .table-hover > tbody > tr:hover,
     html.dark-mode .table-hover > tbody > tr:hover > * {
-        background: rgba(255, 255, 255, 0.05) !important;
-        background-color: rgba(255, 255, 255, 0.05) !important;
+        background: rgba(255, 255, 255, 0.06) !important;
+        background-color: rgba(255, 255, 255, 0.06) !important;
         color: #ffffff !important;
+    }
+    html.dark-mode .badge.bg-secondary,
+    html.dark-mode .badge.text-bg-secondary {
+        background: rgba(255, 255, 255, 0.15) !important;
+        color: #f8fafc !important;
+        border: 1px solid rgba(255, 255, 255, 0.22) !important;
     }
 
     /* Health pill di dashboard saat mode gelap */
@@ -993,29 +1020,87 @@
         border-color: rgba(239, 68, 68, 0.3) !important;
     }
 
-    /* Form controls di mode gelap */
+    /* Form controls & Placeholder di mode gelap */
     html.dark-mode .form-control,
     html.dark-mode .form-select {
         background-color: #0b1120 !important;
-        border-color: rgba(255, 255, 255, 0.15) !important;
+        border-color: rgba(255, 255, 255, 0.22) !important;
         color: #f8fafc !important;
+        font-weight: 500;
     }
     html.dark-mode .form-control:focus,
     html.dark-mode .form-select:focus {
         border-color: #3b82f6 !important;
         background-color: #0b1120 !important;
         color: #ffffff !important;
+        box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.25) !important;
+    }
+    html.dark-mode .form-control::placeholder,
+    html.dark-mode textarea::placeholder,
+    html.dark-mode input::placeholder {
+        color: #94a3b8 !important;
+        opacity: 0.95 !important;
     }
     html.dark-mode .form-label,
     html.dark-mode dt {
-        color: #e2e8f0 !important;
+        color: #f8fafc !important;
+        font-weight: 600;
     }
     html.dark-mode dd,
-    html.dark-mode .text-muted {
-        color: #94a3b8 !important;
+    html.dark-mode .text-muted,
+    html.dark-mode small,
+    html.dark-mode .small,
+    html.dark-mode p.text-muted {
+        color: #cbd5e1 !important;
     }
     html.dark-mode .bg-white {
         background-color: #111827 !important;
+    }
+
+    /* Outline buttons di mode gelap — Kontras Tinggi */
+    html.dark-mode .btn-outline-secondary {
+        border-color: rgba(255, 255, 255, 0.3) !important;
+        color: #f8fafc !important;
+        background-color: rgba(255, 255, 255, 0.08) !important;
+        font-weight: 600;
+    }
+    html.dark-mode .btn-outline-secondary:hover {
+        background-color: rgba(255, 255, 255, 0.18) !important;
+        color: #ffffff !important;
+        border-color: rgba(255, 255, 255, 0.5) !important;
+    }
+    html.dark-mode .btn-outline-primary {
+        border-color: #60a5fa !important;
+        color: #93c5fd !important;
+        background-color: rgba(59, 130, 246, 0.14) !important;
+        font-weight: 600;
+    }
+    html.dark-mode .btn-outline-primary:hover {
+        background-color: #2563eb !important;
+        color: #ffffff !important;
+        border-color: #2563eb !important;
+    }
+    html.dark-mode .btn-outline-warning {
+        border-color: #fbbf24 !important;
+        color: #fde047 !important;
+        background-color: rgba(245, 158, 11, 0.14) !important;
+        font-weight: 600;
+    }
+    html.dark-mode .btn-outline-warning:hover {
+        background-color: #d97706 !important;
+        color: #ffffff !important;
+        border-color: #d97706 !important;
+    }
+    html.dark-mode .btn-outline-danger {
+        border-color: #f87171 !important;
+        color: #fca5a5 !important;
+        background-color: rgba(239, 68, 68, 0.14) !important;
+        font-weight: 600;
+    }
+    html.dark-mode .btn-outline-danger:hover {
+        background-color: #dc2626 !important;
+        color: #ffffff !important;
+        border-color: #dc2626 !important;
     }
 
     /* Tombol Tema di Topbar */
@@ -1204,6 +1289,7 @@
             document.documentElement.classList.remove('dark-mode');
             cikaThemeIcon.className = 'bi bi-moon-stars-fill text-primary';
         }
+        window.dispatchEvent(new CustomEvent('cika-theme-changed', { detail: { isDark: isDark } }));
     }
 
     // Init state

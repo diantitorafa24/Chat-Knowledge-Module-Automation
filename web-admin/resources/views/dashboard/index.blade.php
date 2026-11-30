@@ -382,41 +382,135 @@
 @push('scripts')
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
 <script>
-new Chart(document.getElementById('trendChart'), {
-    type: 'line',
-    data: {
-        labels: {!! json_encode($trend->pluck('label')) !!},
-        datasets: [
-            {
-                label: 'Total Pertanyaan',
-                data: {!! json_encode($trend->pluck('total')) !!},
-                borderColor: '#2563eb',
-                backgroundColor: 'rgba(37,99,235,.08)',
-                tension: 0.4,
-                fill: true,
-                pointBackgroundColor: '#2563eb',
-                pointRadius: 4,
-            },
-            {
-                label: 'Terjawab',
-                data: {!! json_encode($trend->pluck('answered')) !!},
-                borderColor: '#10b981',
-                backgroundColor: 'rgba(16,185,129,.05)',
-                tension: 0.4,
-                fill: true,
-                pointBackgroundColor: '#10b981',
-                pointRadius: 4,
-            }
-        ]
-    },
-    options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: { legend: { position: 'top', labels: { boxWidth: 12, font: { size: window.innerWidth < 768 ? 11 : 12 } } } },
-        scales: {
-            y: { beginAtZero: true, ticks: { precision: 0 } }
-        }
+(function() {
+    function getChartTheme(isDark) {
+        return {
+            gridColor: isDark ? 'rgba(255, 255, 255, 0.16)' : 'rgba(0, 0, 0, 0.08)',
+            borderColor: isDark ? 'rgba(255, 255, 255, 0.25)' : 'rgba(0, 0, 0, 0.15)',
+            textColor: isDark ? '#e2e8f0' : '#475569',
+            legendColor: isDark ? '#f8fafc' : '#1e293b',
+            blueLine: isDark ? '#60a5fa' : '#2563eb',
+            blueBg: isDark ? 'rgba(59, 130, 246, 0.18)' : 'rgba(37, 99, 235, 0.1)',
+            greenLine: isDark ? '#34d399' : '#10b981',
+            greenBg: isDark ? 'rgba(16, 185, 129, 0.18)' : 'rgba(16, 185, 129, 0.08)'
+        };
     }
-});
+
+    const canvas = document.getElementById('trendChart');
+    if (!canvas) return;
+
+    const initialDark = document.documentElement.classList.contains('dark-mode');
+    const theme = getChartTheme(initialDark);
+
+    const trendChart = new Chart(canvas, {
+        type: 'line',
+        data: {
+            labels: {!! json_encode($trend->pluck('label')) !!},
+            datasets: [
+                {
+                    label: 'Total Pertanyaan',
+                    data: {!! json_encode($trend->pluck('total')) !!},
+                    borderColor: theme.blueLine,
+                    backgroundColor: theme.blueBg,
+                    borderWidth: 2.5,
+                    tension: 0.4,
+                    fill: true,
+                    pointBackgroundColor: theme.blueLine,
+                    pointRadius: 4.5,
+                    pointHoverRadius: 6,
+                },
+                {
+                    label: 'Terjawab',
+                    data: {!! json_encode($trend->pluck('answered')) !!},
+                    borderColor: theme.greenLine,
+                    backgroundColor: theme.greenBg,
+                    borderWidth: 2.5,
+                    tension: 0.4,
+                    fill: true,
+                    pointBackgroundColor: theme.greenLine,
+                    pointRadius: 4.5,
+                    pointHoverRadius: 6,
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { 
+                legend: { 
+                    position: 'top', 
+                    labels: { 
+                        boxWidth: 12, 
+                        boxHeight: 12,
+                        color: theme.legendColor,
+                        font: { size: window.innerWidth < 768 ? 11 : 12.5, weight: '700' },
+                        padding: 14
+                    } 
+                },
+                tooltip: {
+                    backgroundColor: 'rgba(15, 23, 42, 0.92)',
+                    titleColor: '#ffffff',
+                    bodyColor: '#e2e8f0',
+                    borderColor: 'rgba(255, 255, 255, 0.2)',
+                    borderWidth: 1,
+                    padding: 10,
+                    cornerRadius: 8
+                }
+            },
+            scales: {
+                x: {
+                    grid: { 
+                        color: theme.gridColor,
+                        borderColor: theme.borderColor,
+                        lineWidth: 1
+                    },
+                    ticks: {
+                        color: theme.textColor,
+                        font: { size: window.innerWidth < 768 ? 10 : 12, weight: '600' }
+                    }
+                },
+                y: { 
+                    beginAtZero: true, 
+                    grid: { 
+                        color: theme.gridColor,
+                        borderColor: theme.borderColor,
+                        lineWidth: 1
+                    },
+                    ticks: { 
+                        precision: 0,
+                        color: theme.textColor,
+                        font: { size: window.innerWidth < 768 ? 10 : 12, weight: '600' }
+                    } 
+                }
+            }
+        }
+    });
+
+    window.addEventListener('cika-theme-changed', function(e) {
+        if (!trendChart) return;
+        const isDark = e.detail ? e.detail.isDark : document.documentElement.classList.contains('dark-mode');
+        const t = getChartTheme(isDark);
+        
+        trendChart.data.datasets[0].borderColor = t.blueLine;
+        trendChart.data.datasets[0].backgroundColor = t.blueBg;
+        trendChart.data.datasets[0].pointBackgroundColor = t.blueLine;
+        
+        trendChart.data.datasets[1].borderColor = t.greenLine;
+        trendChart.data.datasets[1].backgroundColor = t.greenBg;
+        trendChart.data.datasets[1].pointBackgroundColor = t.greenLine;
+        
+        trendChart.options.scales.x.grid.color = t.gridColor;
+        trendChart.options.scales.x.grid.borderColor = t.borderColor;
+        trendChart.options.scales.x.ticks.color = t.textColor;
+        
+        trendChart.options.scales.y.grid.color = t.gridColor;
+        trendChart.options.scales.y.grid.borderColor = t.borderColor;
+        trendChart.options.scales.y.ticks.color = t.textColor;
+        
+        trendChart.options.plugins.legend.labels.color = t.legendColor;
+        
+        trendChart.update();
+    });
+})();
 </script>
 @endpush
