@@ -34,29 +34,36 @@ class ImageVisionService
             Gunakan Bahasa Indonesia. Jawab langsung tanpa kata pembuka.
             TEXT;
 
-        $response = Http::withHeaders(['x-goog-api-key' => $apiKey])
-            ->timeout(60)
-            ->post('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent', [
-                'contents' => [[
-                    'parts' => [
-                        ['text' => $prompt],
-                        ['inline_data' => [
-                            'mime_type' => $mimeType,
-                            'data'      => $imageBase64,
-                        ]],
-                    ],
-                ]],
-                'generationConfig' => ['temperature' => 0.1, 'maxOutputTokens' => 800],
-            ]);
+        try {
+            $response = Http::withHeaders(['x-goog-api-key' => $apiKey])
+                ->timeout(120)
+                ->retry(2, 2000, throw: false)
+                ->post('https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent', [
+                    'contents' => [[
+                        'parts' => [
+                            ['text' => $prompt],
+                            ['inline_data' => [
+                                'mime_type' => $mimeType,
+                                'data'      => $imageBase64,
+                            ]],
+                        ],
+                    ]],
+                    'generationConfig' => ['temperature' => 0.1, 'maxOutputTokens' => 800],
+                ]);
 
-        if (! $response->successful()) {
-            $detail = $response->json('error.message', 'tidak ada detail');
-            Log::warning('Gemini Vision gagal', ['status' => $response->status(), 'detail' => $detail]);
-            return '(Deskripsi gambar tidak tersedia)';
+            if (! $response->successful()) {
+                $detail = $response->json('error.message', 'tidak ada detail');
+                Log::warning('Gemini Vision gagal', ['status' => $response->status(), 'detail' => $detail]);
+                return '(Lampiran gambar teknis modul)';
+            }
+
+            $text = $response->json('candidates.0.content.parts.0.text');
+
+            return is_string($text) && trim($text) !== '' ? trim($text) : '(Lampiran gambar teknis modul)';
+        } catch (\Throwable $e) {
+            // JANGAN BIARKAN PROSES UPLOAD GAGAL HANYA KARENA GEMINI VISION TIMEOUT
+            Log::warning('Gemini Vision exception/timeout diabaikan: ' . $e->getMessage());
+            return '(Lampiran gambar teknis modul)';
         }
-
-        $text = $response->json('candidates.0.content.parts.0.text');
-
-        return is_string($text) && trim($text) !== '' ? trim($text) : '(Deskripsi gambar tidak tersedia)';
     }
 }
