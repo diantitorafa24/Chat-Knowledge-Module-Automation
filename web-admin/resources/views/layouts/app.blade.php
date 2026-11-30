@@ -1155,6 +1155,12 @@
             <span class="link-text">Dashboard</span>
         </a>
 
+        <a href="{{ route('playground.index') }}" class="sidebar-link {{ request()->routeIs('playground.*') ? 'active' : '' }}" title="AI Playground & Simulator">
+            <i class="bi bi-robot"></i>
+            <span class="link-text">AI Playground</span>
+            <span class="badge ms-auto" style="font-size:0.58rem;padding:2px 6px;background:rgba(59,130,246,0.25);color:#60a5fa;border:1px solid rgba(59,130,246,0.35);">Live</span>
+        </a>
+
         <div class="sidebar-section">Modules</div>
         <a href="{{ route('modules.index') }}" class="sidebar-link {{ request()->routeIs('modules.index','modules.show','modules.edit') ? 'active' : '' }}" title="All Modules">
             <i class="bi bi-folder2-open"></i>

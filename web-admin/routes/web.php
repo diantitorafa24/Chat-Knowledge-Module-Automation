@@ -20,6 +20,8 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::get('/', fn () => redirect()->route('dashboard'));
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/playground', [App\Http\Controllers\PlaygroundController::class, 'index'])->name('playground.index');
+    Route::post('/playground/ask', [App\Http\Controllers\PlaygroundController::class, 'ask'])->name('playground.ask');
     Route::resource('categories', CategoryController::class)->except(['create', 'show']);
     Route::resource('modules', ModuleController::class);
     Route::post('/modules/{module}/documents', [DocumentController::class, 'store'])->name('modules.documents.store');
