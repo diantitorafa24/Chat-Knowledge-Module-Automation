@@ -25,17 +25,17 @@
     </div>
     <div class="d-flex align-items-center gap-2 flex-wrap">
         @if ($unansweredOnly)
-            <a href="{{ route('chat-logs.unanswered.export') }}" class="btn btn-sm btn-success d-flex align-items-center gap-2" title="Unduh daftar pertanyaan belum terjawab ke file CSV / Excel">
-                <i class="bi bi-file-earmark-spreadsheet-fill"></i>
-                <span>Export CSV Unanswered</span>
+            <a href="{{ route('chat-logs.unanswered.export') }}" class="btn btn-sm btn-success d-flex align-items-center gap-2" title="Unduh daftar pertanyaan belum terjawab ke file Excel (.xlsx) berformat tabel rapi">
+                <i class="bi bi-file-earmark-excel-fill"></i>
+                <span>Export Excel (.xlsx)</span>
             </a>
             <a href="{{ route('chat-logs.index') }}" class="btn btn-sm btn-outline-secondary">
                 <i class="bi bi-chat-left-text me-1"></i> Semua Chat
             </a>
         @else
-            <a href="{{ route('chat-logs.export') }}" class="btn btn-sm btn-success d-flex align-items-center gap-2" title="Unduh seluruh riwayat chat ke file CSV / Excel">
-                <i class="bi bi-file-earmark-spreadsheet-fill"></i>
-                <span>Export CSV</span>
+            <a href="{{ route('chat-logs.export') }}" class="btn btn-sm btn-success d-flex align-items-center gap-2" title="Unduh seluruh riwayat chat ke file Excel (.xlsx) berformat tabel rapi">
+                <i class="bi bi-file-earmark-excel-fill"></i>
+                <span>Export Excel (.xlsx)</span>
             </a>
             <a href="{{ route('chat-logs.unanswered') }}" class="btn btn-sm btn-outline-warning">
                 <i class="bi bi-exclamation-circle me-1"></i> Filter Unanswered

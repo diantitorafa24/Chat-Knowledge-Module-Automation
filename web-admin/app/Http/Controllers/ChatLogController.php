@@ -3,8 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\ChatLog;
+use App\Services\SimpleExcelService;
 use Illuminate\Http\Request;
-use Symfony\Component\HttpFoundation\StreamedResponse;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 class ChatLogController extends Controller
 {
@@ -23,91 +24,79 @@ class ChatLogController extends Controller
     }
 
     /**
-     * Export seluruh chat log ke file CSV / Excel.
+     * Export seluruh chat log ke file Excel (.xlsx) dengan format tabel rapi.
      */
-    public function export(Request $request): StreamedResponse
+    public function export(Request $request): BinaryFileResponse
     {
-        return $this->streamCsv(false);
+        return $this->downloadExcel(false);
     }
 
     /**
-     * Export hanya pertanyaan unanswered (belum terjawab) ke CSV.
+     * Export hanya pertanyaan unanswered (belum terjawab) ke Excel (.xlsx).
      */
-    public function exportUnanswered(Request $request): StreamedResponse
+    public function exportUnanswered(Request $request): BinaryFileResponse
     {
-        return $this->streamCsv(true);
+        return $this->downloadExcel(true);
     }
 
     /**
-     * Helper stream CSV dengan chunking hemat RAM dan UTF-8 BOM.
+     * Helper download Excel dengan styling tabel berkelas dan bebas error format.
      */
-    private function streamCsv(bool $unansweredOnly): StreamedResponse
+    private function downloadExcel(bool $unansweredOnly): BinaryFileResponse
     {
-        $filename = ($unansweredOnly ? 'cika_unanswered_' : 'cika_chat_logs_') . date('Y-m-d_His') . '.csv';
+        $filename = ($unansweredOnly ? 'cika_unanswered_' : 'cika_chat_logs_') . date('Y-m-d_His') . '.xlsx';
+        $sheetTitle = $unansweredOnly ? 'Unanswered' : 'Chat Logs';
 
         $headers = [
-            'Content-Type' => 'text/csv; charset=UTF-8',
-            'Content-Disposition' => "attachment; filename=\"{$filename}\"",
-            'Pragma' => 'no-cache',
-            'Cache-Control' => 'must-revalidate, post-check=0, pre-check=0',
-            'Expires' => '0',
+            'ID',
+            'Waktu',
+            'Username Telegram',
+            'Telegram User ID',
+            'ID Grup',
+            'Pertanyaan',
+            'Jawaban CIKA',
+            'Kode Modul',
+            'Nama Modul',
+            'Status Jawaban',
+            'Feedback Teknisi',
         ];
 
-        return response()->stream(function () use ($unansweredOnly) {
-            $handle = fopen('php://output', 'w');
+        // Lebar kolom terukur proporsional agar teks tidak terpotong
+        $widths = [8, 20, 20, 18, 18, 38, 65, 14, 32, 16, 22];
 
-            // UTF-8 BOM untuk Microsoft Excel agar huruf dan simbol tidak acak-acakan
-            fwrite($handle, "\xEF\xBB\xBF");
+        $query = ChatLog::with(['module', 'feedback'])->latest();
+        if ($unansweredOnly) {
+            $query->where('is_answered', false);
+        }
 
-            // Header Kolom CSV
-            fputcsv($handle, [
-                'ID',
-                'Waktu',
-                'Username Telegram',
-                'Telegram User ID',
-                'ID Grup',
-                'Pertanyaan',
-                'Jawaban CIKA',
-                'Kode Modul',
-                'Nama Modul',
-                'Status Jawaban',
-                'Feedback Teknisi',
-            ]);
-
-            $query = ChatLog::with(['module', 'feedback'])->latest();
-            if ($unansweredOnly) {
-                $query->where('is_answered', false);
-            }
-
-            // Stream dalam batch 200 baris agar penggunaan RAM tetap minimal
-            $query->chunk(200, function ($logs) use ($handle) {
-                foreach ($logs as $log) {
-                    $feedbackText = '-';
-                    $fb = $log->feedback->first();
-                    if ($fb) {
-                        $feedbackText = ($fb->rating === 1) ? 'Membantu (👍)' : 'Kurang (👎)';
-                        if (!empty($fb->comment)) {
-                            $feedbackText .= ' - ' . $fb->comment;
-                        }
+        // Generator untuk membaca data secara efisien tanpa lonjakan memori RAM
+        $generator = function () use ($query) {
+            foreach ($query->cursor() as $log) {
+                $feedbackText = '-';
+                $fb = $log->feedback->first();
+                if ($fb) {
+                    $feedbackText = ($fb->rating === 1) ? 'Membantu (👍)' : 'Kurang (👎)';
+                    if (!empty($fb->comment)) {
+                        $feedbackText .= ' - ' . $fb->comment;
                     }
-
-                    fputcsv($handle, [
-                        $log->id,
-                        $log->created_at ? $log->created_at->format('Y-m-d H:i:s') : '-',
-                        $log->username ? '@' . $log->username : '-',
-                        $log->telegram_user_id ?? '-',
-                        $log->group_id ?? '-',
-                        $log->question,
-                        $log->answer ?? '-',
-                        $log->module->code ?? '-',
-                        $log->module->name ?? '-',
-                        $log->is_answered ? 'Terjawab' : 'Tidak Ditemukan',
-                        $feedbackText,
-                    ]);
                 }
-            });
 
-            fclose($handle);
-        }, 200, $headers);
+                yield [
+                    $log->id,
+                    $log->created_at ? $log->created_at->format('Y-m-d H:i:s') : '-',
+                    $log->username ? '@' . $log->username : '-',
+                    (string) ($log->telegram_user_id ?? '-'),
+                    (string) ($log->group_id ?? '-'),
+                    $log->question,
+                    $log->answer ?? '-',
+                    $log->module->code ?? '-',
+                    $log->module->name ?? '-',
+                    $log->is_answered ? 'Terjawab' : 'Tidak Ditemukan',
+                    $feedbackText,
+                ];
+            }
+        };
+
+        return SimpleExcelService::download($filename, $sheetTitle, $headers, $widths, $generator());
     }
 }
