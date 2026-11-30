@@ -937,31 +937,62 @@
     }
     html.dark-mode .card:not(.stat-card) .card-body {
         color: #e2e8f0 !important;
+        background: #111827 !important;
     }
     html.dark-mode .card:not(.stat-card) .card-footer {
         background: #111827 !important;
         border-top-color: rgba(255, 255, 255, 0.08) !important;
     }
-    /* Tabel di mode gelap */
+
+    /* Tabel di mode gelap - FIX SELURUH BARIS & KOLOM TRANSPARAN KE CONTAINER GELAP */
     html.dark-mode .table {
         color: #f1f5f9 !important;
+        --bs-table-bg: transparent !important;
+        --bs-table-color: #f1f5f9 !important;
+        --bs-table-hover-bg: rgba(255, 255, 255, 0.04) !important;
     }
     html.dark-mode .table thead,
-    html.dark-mode .table-light {
-        background: rgba(255, 255, 255, 0.04) !important;
-        color: #94a3b8 !important;
-    }
-    html.dark-mode .table th {
+    html.dark-mode .table-light,
+    html.dark-mode .table-light th,
+    html.dark-mode .table thead th {
+        background: #162238 !important;
+        background-color: #162238 !important;
         color: #94a3b8 !important;
         border-bottom-color: rgba(255, 255, 255, 0.08) !important;
     }
-    html.dark-mode .table td {
-        border-bottom-color: rgba(255, 255, 255, 0.05) !important;
+    html.dark-mode .table tbody tr,
+    html.dark-mode .table tbody tr td,
+    html.dark-mode .table tbody tr th {
+        background: transparent !important;
+        background-color: transparent !important;
+        border-bottom-color: rgba(255, 255, 255, 0.06) !important;
         color: #f1f5f9 !important;
     }
-    html.dark-mode .table-hover > tbody > tr:hover > * {
-        background: rgba(255, 255, 255, 0.04) !important;
+    html.dark-mode .table tbody tr td a {
+        color: #60a5fa !important;
     }
+    html.dark-mode .table tbody tr td a:hover {
+        color: #93c5fd !important;
+    }
+    html.dark-mode .table-hover > tbody > tr:hover,
+    html.dark-mode .table-hover > tbody > tr:hover > * {
+        background: rgba(255, 255, 255, 0.05) !important;
+        background-color: rgba(255, 255, 255, 0.05) !important;
+        color: #ffffff !important;
+    }
+
+    /* Health pill di dashboard saat mode gelap */
+    html.dark-mode .health-ok {
+        background: rgba(16, 185, 129, 0.15) !important;
+        color: #34d399 !important;
+        border-color: rgba(16, 185, 129, 0.3) !important;
+    }
+    html.dark-mode .health-fail {
+        background: rgba(239, 68, 68, 0.15) !important;
+        color: #f87171 !important;
+        border-color: rgba(239, 68, 68, 0.3) !important;
+    }
+
     /* Form controls di mode gelap */
     html.dark-mode .form-control,
     html.dark-mode .form-select {
@@ -986,6 +1017,7 @@
     html.dark-mode .bg-white {
         background-color: #111827 !important;
     }
+
     /* Tombol Tema di Topbar */
     .btn-theme-toggle {
         width: 38px;
