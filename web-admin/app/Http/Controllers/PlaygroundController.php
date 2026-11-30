@@ -24,7 +24,7 @@ class PlaygroundController extends Controller
     public function index()
     {
         $modules = Module::with('category')
-            ->where('is_active', true)
+            ->where('status', 'active')
             ->orderBy('code')
             ->get();
 
