@@ -119,11 +119,13 @@
 </div>
 
 {{ $logs->links() }}
+@endsection
 
+@push('modals')
 {{-- ── MODAL PILIH TANGGAL EXPORT EXCEL ── --}}
-<div class="modal fade" id="exportExcelModal" tabindex="-1" aria-labelledby="exportExcelModalLabel" aria-hidden="true">
+<div class="modal fade" id="exportExcelModal" tabindex="-1" aria-labelledby="exportExcelModalLabel" aria-hidden="true" data-bs-backdrop="true">
     <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
+        <div class="modal-content shadow-lg">
             <form method="GET" action="{{ $unansweredOnly ? route('chat-logs.unanswered.export') : route('chat-logs.export') }}">
                 <div class="modal-header border-bottom">
                     <div class="d-flex align-items-center gap-2">
@@ -167,14 +169,14 @@
                         </div>
                     </div>
 
-                    <div class="alert alert-info py-2 px-3 mb-0 small d-flex align-items-center gap-2">
-                        <i class="bi bi-info-circle-fill fs-5 text-primary"></i>
-                        <div>
-                            File berformat <strong>.xlsx</strong> dengan tinggi baris rata <strong>300 pt</strong> dan teks rapi terbungkus (wrap text).
+                    <div class="rounded-3 py-2 px-3 mb-0 small d-flex align-items-center gap-2" style="background:rgba(59,130,246,0.1);color:#3b82f6;border:1px solid rgba(59,130,246,0.25);">
+                        <i class="bi bi-info-circle-fill fs-5"></i>
+                        <div style="font-size:0.8rem;line-height:1.4;">
+                            File berformat <strong>.xlsx</strong> dengan tinggi baris rata <strong>300 pt</strong> dan teks terbungkus rapi (wrap text).
                         </div>
                     </div>
                 </div>
-                <div class="modal-footer border-top bg-light">
+                <div class="modal-footer border-top">
                     <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
                     <button type="submit" class="btn btn-sm btn-success d-flex align-items-center gap-2" onclick="closeModalAfterDownload()">
                         <i class="bi bi-download"></i> Unduh File Excel (.xlsx)
@@ -184,6 +186,7 @@
         </div>
     </div>
 </div>
+@endpush
 
 @push('scripts')
 <script>
@@ -241,4 +244,3 @@
     }
 </script>
 @endpush
-@endsection

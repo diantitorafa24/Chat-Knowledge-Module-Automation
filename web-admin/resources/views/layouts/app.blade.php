@@ -1103,6 +1103,42 @@
         border-color: #dc2626 !important;
     }
 
+    /* ─── MODAL DIALOG & STACKING FIX ─── */
+    .modal {
+        z-index: 1065 !important;
+    }
+    .modal-backdrop {
+        z-index: 1055 !important;
+    }
+    .modal-content {
+        border-radius: 18px !important;
+        overflow: hidden;
+    }
+
+    /* Modal di mode gelap */
+    html.dark-mode .modal-content {
+        background-color: #111827 !important;
+        border: 1px solid rgba(255, 255, 255, 0.14) !important;
+        color: #f8fafc !important;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7) !important;
+    }
+    html.dark-mode .modal-header {
+        background-color: #0d1527 !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+        color: #f8fafc !important;
+    }
+    html.dark-mode .modal-footer {
+        background-color: #0d1527 !important;
+        border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+    }
+    html.dark-mode .modal-body {
+        background-color: #111827 !important;
+        color: #e2e8f0 !important;
+    }
+    html.dark-mode .modal .btn-close {
+        filter: invert(1) grayscale(100%) brightness(200%);
+    }
+
     /* Tombol Tema di Topbar */
     .btn-theme-toggle {
         width: 38px;
@@ -1408,5 +1444,6 @@
     });
 </script>
 @stack('scripts')
+@stack('modals')
 </body>
 </html>
