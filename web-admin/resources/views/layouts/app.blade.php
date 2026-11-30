@@ -887,6 +887,130 @@
         }
     </style>
     @stack('styles')
+<script>
+    (function() {
+        try {
+            var theme = localStorage.getItem('cika_theme') || 'light';
+            if (theme === 'dark') {
+                document.documentElement.classList.add('dark-mode');
+            }
+        } catch(e) {}
+    })();
+</script>
+<style>
+    /* ══════════════════════════════════════════════════════════
+       CIKA LUXURY DARK THEME (NON-DESTRUCTIVE OVERRIDES)
+       ══════════════════════════════════════════════════════════ */
+    html.dark-mode body {
+        background: #090e1a !important;
+        color: #f1f5f9 !important;
+    }
+    html.dark-mode .topbar {
+        background: rgba(9, 14, 26, 0.85) !important;
+        border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+    }
+    html.dark-mode .topbar-title {
+        color: #f8fafc !important;
+    }
+    html.dark-mode .btn-sidebar-toggle,
+    html.dark-mode .btn-theme-toggle {
+        background: rgba(255, 255, 255, 0.06) !important;
+        border-color: rgba(255, 255, 255, 0.12) !important;
+        color: #f1f5f9 !important;
+    }
+    html.dark-mode .btn-theme-toggle:hover {
+        background: rgba(255, 255, 255, 0.12) !important;
+        border-color: #3b82f6 !important;
+        color: #60a5fa !important;
+    }
+    /* Kartu putih standar menjadi Midnight Luxury di mode gelap (STAT-CARD TIDAK DISENTUH!) */
+    html.dark-mode .card:not(.stat-card) {
+        background: #111827 !important;
+        border-color: rgba(255, 255, 255, 0.08) !important;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4) !important;
+        color: #f1f5f9 !important;
+    }
+    html.dark-mode .card:not(.stat-card) .card-header {
+        background: rgba(255, 255, 255, 0.03) !important;
+        border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+        color: #f8fafc !important;
+    }
+    html.dark-mode .card:not(.stat-card) .card-body {
+        color: #e2e8f0 !important;
+    }
+    html.dark-mode .card:not(.stat-card) .card-footer {
+        background: #111827 !important;
+        border-top-color: rgba(255, 255, 255, 0.08) !important;
+    }
+    /* Tabel di mode gelap */
+    html.dark-mode .table {
+        color: #f1f5f9 !important;
+    }
+    html.dark-mode .table thead,
+    html.dark-mode .table-light {
+        background: rgba(255, 255, 255, 0.04) !important;
+        color: #94a3b8 !important;
+    }
+    html.dark-mode .table th {
+        color: #94a3b8 !important;
+        border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+    }
+    html.dark-mode .table td {
+        border-bottom-color: rgba(255, 255, 255, 0.05) !important;
+        color: #f1f5f9 !important;
+    }
+    html.dark-mode .table-hover > tbody > tr:hover > * {
+        background: rgba(255, 255, 255, 0.04) !important;
+    }
+    /* Form controls di mode gelap */
+    html.dark-mode .form-control,
+    html.dark-mode .form-select {
+        background-color: #0b1120 !important;
+        border-color: rgba(255, 255, 255, 0.15) !important;
+        color: #f8fafc !important;
+    }
+    html.dark-mode .form-control:focus,
+    html.dark-mode .form-select:focus {
+        border-color: #3b82f6 !important;
+        background-color: #0b1120 !important;
+        color: #ffffff !important;
+    }
+    html.dark-mode .form-label,
+    html.dark-mode dt {
+        color: #e2e8f0 !important;
+    }
+    html.dark-mode dd,
+    html.dark-mode .text-muted {
+        color: #94a3b8 !important;
+    }
+    html.dark-mode .bg-white {
+        background-color: #111827 !important;
+    }
+    /* Tombol Tema di Topbar */
+    .btn-theme-toggle {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        border: 1.5px solid rgba(203, 213, 225, 0.8);
+        background: rgba(255, 255, 255, 0.85);
+        color: #334155;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.15rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        flex-shrink: 0;
+    }
+    .btn-theme-toggle:hover {
+        background: #ffffff;
+        color: #2563eb;
+        border-color: #93c5fd;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 10px rgba(37, 99, 235, 0.15);
+    }
+</style>
 </head>
 <body>
 <div class="app-wrapper">
@@ -1005,6 +1129,12 @@
                 <i class="bi bi-text-indent-left" id="toggleSidebarIcon"></i>
             </button>
             <div class="topbar-title">@yield('title', 'Dashboard')</div>
+
+            {{-- TOMBOL SWITCH THEME (DARK / LIGHT) --}}
+            <button type="button" class="btn-theme-toggle" id="cikaThemeBtn" title="Ganti Mode Terang / Gelap">
+                <i class="bi bi-moon-stars-fill text-primary" id="cikaThemeIcon"></i>
+            </button>
+
             <span class="topbar-badge">
                 <i class="bi bi-circle-fill text-success" style="font-size:.5rem;"></i> <span class="badge-text">Online</span>
             </span>
@@ -1029,6 +1159,34 @@
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
+    // Logic Dark Mode / Light Mode
+    const cikaThemeBtn = document.getElementById('cikaThemeBtn');
+    const cikaThemeIcon = document.getElementById('cikaThemeIcon');
+
+    function updateCikaThemeUI(isDark) {
+        if (!cikaThemeIcon) return;
+        if (isDark) {
+            document.documentElement.classList.add('dark-mode');
+            cikaThemeIcon.className = 'bi bi-sun-fill text-warning';
+        } else {
+            document.documentElement.classList.remove('dark-mode');
+            cikaThemeIcon.className = 'bi bi-moon-stars-fill text-primary';
+        }
+    }
+
+    // Init state
+    const savedTheme = localStorage.getItem('cika_theme') || 'light';
+    updateCikaThemeUI(savedTheme === 'dark');
+
+    if (cikaThemeBtn) {
+        cikaThemeBtn.addEventListener('click', function() {
+            const isCurrentlyDark = document.documentElement.classList.contains('dark-mode');
+            const targetDark = !isCurrentlyDark;
+            localStorage.setItem('cika_theme', targetDark ? 'dark' : 'light');
+            updateCikaThemeUI(targetDark);
+        });
+    }
+
     // Sidebar: di desktop = minimize/expand (disimpan), di HP/tablet = menu geser buka/tutup
     const sidebar = document.getElementById('mainSidebar');
     const toggleBtn = document.getElementById('toggleSidebarBtn');
