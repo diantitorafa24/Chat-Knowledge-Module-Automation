@@ -1,19 +1,10 @@
 <!DOCTYPE html>
-<html lang="id" data-bs-theme="light">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'Dashboard') — CIKA Admin</title>
     <link rel="icon" type="image/png" href="{{ asset('images/cika-icon.png') }}">
-    <script>
-        (function() {
-            try {
-                const savedTheme = localStorage.getItem('cika_theme') || 'light';
-                document.documentElement.setAttribute('data-bs-theme', savedTheme);
-                document.documentElement.setAttribute('data-theme', savedTheme);
-            } catch(e) {}
-        })();
-    </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -28,52 +19,16 @@
             --topbar-height: 64px;
             --sidebar-width: 260px;
             --sidebar-collapsed-width: 78px;
-
-            /* Light mode variables */
-            --body-bg: #f1f5f9;
-            --text-main: #1e293b;
-            --text-muted: #64748b;
-            --topbar-bg: rgba(241, 245, 249, 0.75);
-            --topbar-border: rgba(203, 213, 225, 0.7);
-            --card-bg: #ffffff;
-            --card-border: rgba(226, 232, 240, 0.9);
-            --card-header-bg: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-            --card-header-border: #eef2f6;
-            --table-hover: rgba(241, 245, 249, 0.75);
-            --table-thead: #f8fafc;
-            --table-border: #f1f5f9;
-            --input-bg: #ffffff;
-            --input-border: #e2e8f0;
-            --input-text: #1e293b;
-        }
-
-        [data-bs-theme="dark"], [data-theme="dark"] {
-            --body-bg: #0b1120;
-            --text-main: #f1f5f9;
-            --text-muted: #94a3b8;
-            --topbar-bg: rgba(11, 17, 32, 0.82);
-            --topbar-border: rgba(51, 65, 85, 0.7);
-            --card-bg: #131d31;
-            --card-border: rgba(51, 65, 85, 0.7);
-            --card-header-bg: linear-gradient(180deg, #162238 0%, #131d31 100%);
-            --card-header-border: rgba(51, 65, 85, 0.6);
-            --table-hover: rgba(30, 41, 59, 0.6);
-            --table-thead: #162238;
-            --table-border: rgba(51, 65, 85, 0.4);
-            --input-bg: #0f172a;
-            --input-border: #334155;
-            --input-text: #f8fafc;
         }
 
         * { box-sizing: border-box; }
 
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
-            background: var(--body-bg);
+            background: #f1f5f9;
             margin: 0;
             overflow: hidden;
-            color: var(--text-main);
-            transition: background-color 0.25s ease, color 0.25s ease;
+            color: #1e293b;
         }
 
         /* ─── WRAPPER ─── */
@@ -374,10 +329,10 @@
         /* ─── TOPBAR (NAVBAR) TRANSPARAN DENGAN BLUR KACA ─── */
         .topbar {
             height: var(--topbar-height);
-            background: var(--topbar-bg);
+            background: rgba(241, 245, 249, 0.75);
             backdrop-filter: blur(18px) saturate(180%);
             -webkit-backdrop-filter: blur(18px) saturate(180%);
-            border-bottom: 1px solid var(--topbar-border);
+            border-bottom: 1px solid rgba(203, 213, 225, 0.7);
             display: flex; 
             align-items: center;
             padding: 0 24px;
@@ -411,14 +366,14 @@
             100% { width: 100%; opacity: 0; }
         }
 
-        /* TOMBOL TOGGLE MINIMIZE SIDEBAR & THEME */
-        .btn-sidebar-toggle, .btn-theme-toggle {
+        /* TOMBOL TOGGLE MINIMIZE SIDEBAR */
+        .btn-sidebar-toggle {
             width: 38px;
             height: 38px;
             border-radius: 10px;
-            border: 1.5px solid var(--topbar-border);
-            background: var(--card-bg);
-            color: var(--text-main);
+            border: 1.5px solid rgba(203, 213, 225, 0.8);
+            background: rgba(255, 255, 255, 0.85);
+            color: #334155;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -429,17 +384,22 @@
             flex-shrink: 0;
         }
 
-        .btn-sidebar-toggle:hover, .btn-theme-toggle:hover {
+        .btn-sidebar-toggle:hover {
+            background: #ffffff;
             color: #2563eb;
-            border-color: #3b82f6;
+            border-color: #93c5fd;
             transform: translateY(-1px);
-            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.15);
+        }
+
+        .btn-sidebar-toggle:active {
+            transform: translateY(0);
         }
 
         .topbar-title {
             font-size: 1.12rem; 
             font-weight: 700; 
-            color: var(--text-main); 
+            color: #0f172a; 
             flex: 1;
             letter-spacing: -0.01em;
         }
@@ -448,95 +408,14 @@
             font-size: .75rem; 
             padding: 5px 12px;
             border-radius: 20px; 
-            background: rgba(37, 99, 235, 0.12); 
-            color: #3b82f6;
+            background: rgba(239, 246, 255, 0.9); 
+            color: #2563eb;
             font-weight: 600; 
-            border: 1px solid rgba(59, 130, 246, 0.3);
+            border: 1px solid #bfdbfe;
             display: inline-flex;
             align-items: center;
             gap: 6px;
-        }
-
-        /* ─── KARTU DAN KOMPONEN SESUAI TEMA ─── */
-        .card {
-            border: 1px solid var(--card-border) !important;
-            border-radius: 20px !important;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 12px 24px -4px rgba(0, 0, 0, 0.08) !important;
-            transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-            background: var(--card-bg) !important;
-            color: var(--text-main) !important;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .card-header {
-            background: var(--card-header-bg) !important;
-            border-bottom: 1px solid var(--card-header-border) !important;
-            color: var(--text-main) !important;
-            padding: 18px 24px !important;
-        }
-
-        .card-body {
-            color: var(--text-main) !important;
-            background: var(--card-bg) !important;
-        }
-
-        .card-footer {
-            background: var(--card-bg) !important;
-            border-top: 1px solid var(--card-header-border) !important;
-        }
-
-        .table {
-            color: var(--text-main) !important;
-        }
-
-        .table thead {
-            background: var(--table-thead) !important;
-        }
-
-        .table th {
-            color: var(--text-muted) !important;
-            border-bottom: 1.5px solid var(--card-border) !important;
-            background: transparent !important;
-        }
-
-        .table td {
-            border-bottom: 1px solid var(--table-border) !important;
-            background: transparent !important;
-            color: var(--text-main) !important;
-        }
-
-        .table-hover > tbody > tr:hover > * {
-            background: var(--table-hover) !important;
-        }
-
-        .form-control, .form-select {
-            background-color: var(--input-bg) !important;
-            border: 1.5px solid var(--input-border) !important;
-            color: var(--input-text) !important;
-        }
-
-        .form-control:focus, .form-select:focus {
-            border-color: #3b82f6 !important;
-            color: var(--input-text) !important;
-            background-color: var(--input-bg) !important;
-        }
-
-        .form-label, dt {
-            color: var(--text-main) !important;
-        }
-
-        dd, .text-muted {
-            color: var(--text-muted) !important;
-        }
-
-        [data-bs-theme="dark"] .bg-white {
-            background-color: var(--card-bg) !important;
-        }
-
-        [data-bs-theme="dark"] .table-light {
-            background-color: var(--table-thead) !important;
-            color: var(--text-main) !important;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
         }
 
         /* ─── EFEK ANIMASI PERPINDAHAN HALAMAN / RENDER KONTEN (FLUID STAGGERED REVEAL) ─── */
@@ -1126,12 +1005,6 @@
                 <i class="bi bi-text-indent-left" id="toggleSidebarIcon"></i>
             </button>
             <div class="topbar-title">@yield('title', 'Dashboard')</div>
-
-            {{-- TOMBOL SWITCH MODE TERANG / GELAP --}}
-            <button type="button" class="btn-theme-toggle" id="toggleThemeBtn" title="Ganti Mode Terang / Gelap">
-                <i class="bi bi-moon-stars-fill" id="toggleThemeIcon"></i>
-            </button>
-
             <span class="topbar-badge">
                 <i class="bi bi-circle-fill text-success" style="font-size:.5rem;"></i> <span class="badge-text">Online</span>
             </span>
@@ -1156,33 +1029,6 @@
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-    // Mode Terang / Gelap (Dark Mode / Light Mode)
-    const themeBtn = document.getElementById('toggleThemeBtn');
-    const themeIcon = document.getElementById('toggleThemeIcon');
-
-    function syncThemeIcon(theme) {
-        if (!themeIcon) return;
-        if (theme === 'dark') {
-            themeIcon.className = 'bi bi-sun-fill text-warning';
-        } else {
-            themeIcon.className = 'bi bi-moon-stars-fill text-primary';
-        }
-    }
-
-    const currentTheme = store.get('cika_theme') || 'light';
-    syncThemeIcon(currentTheme);
-
-    if (themeBtn) {
-        themeBtn.addEventListener('click', function () {
-            const now = document.documentElement.getAttribute('data-bs-theme') || 'light';
-            const next = now === 'dark' ? 'light' : 'dark';
-            document.documentElement.setAttribute('data-bs-theme', next);
-            document.documentElement.setAttribute('data-theme', next);
-            store.set('cika_theme', next);
-            syncThemeIcon(next);
-        });
-    }
-
     // Sidebar: di desktop = minimize/expand (disimpan), di HP/tablet = menu geser buka/tutup
     const sidebar = document.getElementById('mainSidebar');
     const toggleBtn = document.getElementById('toggleSidebarBtn');
