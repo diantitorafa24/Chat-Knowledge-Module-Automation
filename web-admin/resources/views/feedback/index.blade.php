@@ -5,88 +5,202 @@
 
 @push('styles')
 <style>
-    .fb-stat-card {
-        border-radius: 16px;
-        border: 1px solid rgba(226, 232, 240, 0.8);
-        background: #ffffff;
-        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
-        padding: 20px;
-        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    /* ─── ULTRA-LUXURY STAT CARDS (SENADA DASHBOARD) ─── */
+    .stat-card {
+        border-radius: 20px !important;
+        padding: 24px 22px;
+        color: white;
         position: relative;
         overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.24) !important;
+        box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.15), inset 0 1.5px 0 rgba(255, 255, 255, 0.45) !important;
+        transition: all 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+        cursor: default;
+        user-select: none;
     }
-    .fb-stat-card:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.07);
+
+    .stat-card .card-glass-sheen {
+        position: absolute;
+        top: 0;
+        left: -120%;
+        width: 65%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), transparent);
+        transform: skewX(-25deg);
+        transition: left 0.75s ease;
+        pointer-events: none;
     }
-    .fb-stat-icon {
-        width: 48px;
-        height: 48px;
-        border-radius: 12px;
+
+    .stat-card:hover .card-glass-sheen {
+        left: 150%;
+    }
+
+    .stat-card .stat-watermark {
+        position: absolute;
+        right: -10px;
+        bottom: -16px;
+        font-size: 5.4rem;
+        opacity: 0.13;
+        color: #ffffff;
+        pointer-events: none;
+        transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .stat-card:hover .stat-watermark {
+        transform: scale(1.18) rotate(-8deg);
+        opacity: 0.22;
+    }
+
+    .stat-card:hover { 
+        transform: translateY(-7px) scale(1.025); 
+    }
+
+    .stat-card .stat-icon-wrap {
+        position: absolute;
+        right: 16px;
+        top: 16px;
+        width: 46px;
+        height: 46px;
+        background: rgba(255, 255, 255, 0.22);
+        border: 1.5px solid rgba(255, 255, 255, 0.35);
+        border-radius: 14px;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 1.4rem;
-        flex-shrink: 0;
+        font-size: 1.45rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+        transition: all 0.35s ease;
     }
-    .satisfaction-bar {
-        height: 8px;
-        border-radius: 4px;
-        background: #e2e8f0;
-        overflow: hidden;
-        display: flex;
+
+    .stat-card:hover .stat-icon-wrap {
+        transform: scale(1.14) rotate(8deg);
+        background: rgba(255, 255, 255, 0.32);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
     }
-    .satisfaction-bar-fill {
-        height: 100%;
-        transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+
+    .stat-card .stat-value { 
+        font-size: 2.6rem; 
+        font-weight: 800; 
+        line-height: 1.05; 
+        letter-spacing: -0.03em;
+        text-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
     }
-    .table-feedback th {
-        font-size: 0.76rem;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
+
+    .stat-card .stat-label { 
+        font-size: .83rem; 
+        font-weight: 600; 
+        letter-spacing: .02em; 
+        opacity: .95; 
+        margin-top: 8px; 
+        padding-right: 48px;
+    }
+
+    .stat-card .stat-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 12px;
+        padding: 3px 10px;
+        border-radius: 20px;
+        background: rgba(0, 0, 0, 0.18);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        font-size: .68rem;
         font-weight: 700;
-        color: #64748b;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.95);
+    }
+
+    /* Gradients */
+    .bg-grad-blue { 
+        background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 50%, #4f46e5 100%); 
+    }
+    .bg-grad-green { 
+        background: linear-gradient(135deg, #047857 0%, #059669 50%, #10b981 100%); 
+    }
+    .bg-grad-rose { 
+        background: linear-gradient(135deg, #be123c 0%, #e11d48 50%, #f43f5e 100%); 
+    }
+    .bg-grad-amber { 
+        background: linear-gradient(135deg, #b45309 0%, #d97706 50%, #f59e0b 100%); 
+    }
+
+    /* Glass card styling */
+    .cika-glass-card {
+        border-radius: 18px !important;
+        border: 1px solid rgba(255, 255, 255, 0.08) !important;
+        background: #111827;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    [data-bs-theme="light"] .cika-glass-card {
+        background: #ffffff;
+        border-color: rgba(226, 232, 240, 0.9) !important;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    /* Progress bar styling */
+    .progress-track {
+        height: 7px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.08);
+        overflow: hidden;
+    }
+    [data-bs-theme="light"] .progress-track {
+        background: #e2e8f0;
+    }
+
+    .module-item-box {
+        padding: 14px 16px;
+        border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        background: rgba(255, 255, 255, 0.02);
+        transition: all 0.2s ease;
+    }
+    .module-item-box:hover {
+        background: rgba(255, 255, 255, 0.04);
+        border-color: rgba(255, 255, 255, 0.12);
+    }
+    [data-bs-theme="light"] .module-item-box {
         background: #f8fafc;
-        border-bottom: 1px solid #e2e8f0;
+        border-color: #e2e8f0;
     }
-    [data-bs-theme="dark"] .fb-stat-card {
-        background: #1e293b;
-        border-color: rgba(255, 255, 255, 0.08);
-        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    [data-bs-theme="light"] .module-item-box:hover {
+        background: #f1f5f9;
+        border-color: #cbd5e1;
     }
-    [data-bs-theme="dark"] .satisfaction-bar {
-        background: #334155;
-    }
-    [data-bs-theme="dark"] .table-feedback th {
-        background: #1e293b;
-        color: #94a3b8;
-        border-color: #334155;
-    }
-    .badge-rating-pos {
-        background: rgba(34, 197, 94, 0.15);
-        color: #16a34a;
-        border: 1px solid rgba(34, 197, 94, 0.3);
-        font-weight: 600;
-        padding: 5px 10px;
-        border-radius: 8px;
-    }
-    .badge-rating-neg {
-        background: rgba(239, 68, 68, 0.15);
-        color: #dc2626;
+
+    /* Alert attention box */
+    .attention-box {
+        border-radius: 14px;
+        padding: 14px 16px;
         border: 1px solid rgba(239, 68, 68, 0.3);
-        font-weight: 600;
-        padding: 5px 10px;
-        border-radius: 8px;
+        background: rgba(239, 68, 68, 0.08);
     }
-    [data-bs-theme="dark"] .badge-rating-pos {
-        background: rgba(34, 197, 94, 0.2);
-        color: #4ade80;
-        border-color: rgba(34, 197, 94, 0.4);
+
+    /* Table dark styling */
+    .table-dark-custom th {
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        font-weight: 700;
+        color: #94a3b8;
+        background: transparent;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        padding: 14px 16px;
     }
-    [data-bs-theme="dark"] .badge-rating-neg {
-        background: rgba(239, 68, 68, 0.2);
-        color: #f87171;
-        border-color: rgba(239, 68, 68, 0.4);
+    .table-dark-custom td {
+        padding: 14px 16px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        color: #e2e8f0;
+    }
+    [data-bs-theme="light"] .table-dark-custom th {
+        color: #64748b;
+        border-bottom-color: #e2e8f0;
+    }
+    [data-bs-theme="light"] .table-dark-custom td {
+        color: #1e293b;
+        border-bottom-color: #f1f5f9;
     }
 </style>
 @endpush
@@ -94,275 +208,278 @@
 @section('content')
 <div class="d-flex flex-column gap-4">
 
-    {{-- ── 1. KPI SUMMARY CARDS ── --}}
+    {{-- ── 1. STAT CARDS GRADIENT ULTRA-LUXURY (PERSIS DASHBOARD) ── --}}
     <div class="row g-3">
-        {{-- Total Feedback --}}
+        {{-- Card 1: Total Suara --}}
         <div class="col-12 col-sm-6 col-xl-3">
-            <div class="fb-stat-card d-flex align-items-center justify-content-between">
-                <div>
-                    <div class="text-muted small fw-semibold text-uppercase tracking-wide mb-1">Total Suara</div>
-                    <div class="fs-2 fw-bolder">{{ number_format($total) }}</div>
-                    <div class="small text-muted mt-1"><i class="bi bi-chat-heart text-primary me-1"></i>Respons teknisi</div>
+            <div class="card stat-card bg-grad-blue">
+                <div class="card-glass-sheen"></div>
+                <i class="bi bi-chat-square-text stat-watermark"></i>
+                <div class="stat-icon-wrap">
+                    <i class="bi bi-chat-dots-fill"></i>
                 </div>
-                <div class="fb-stat-icon" style="background: rgba(59, 130, 246, 0.12); color: #3b82f6;">
-                    <i class="bi bi-chat-square-text"></i>
+                <div class="stat-value">{{ number_format($total) }}</div>
+                <div class="stat-label">Total Feedback</div>
+                <div class="stat-pill">
+                    <i class="bi bi-activity"></i>
+                    <span>Respons Teknisi</span>
                 </div>
             </div>
         </div>
 
-        {{-- Positif (Membantu) --}}
+        {{-- Card 2: Positif --}}
         <div class="col-12 col-sm-6 col-xl-3">
-            <div class="fb-stat-card d-flex align-items-center justify-content-between">
-                <div>
-                    <div class="text-muted small fw-semibold text-uppercase tracking-wide mb-1">Puas / Terbantu</div>
-                    <div class="fs-2 fw-bolder text-success">{{ number_format($positif) }}</div>
-                    <div class="small text-muted mt-1"><i class="bi bi-hand-thumbs-up-fill text-success me-1"></i>Jawaban akurat</div>
+            <div class="card stat-card bg-grad-green">
+                <div class="card-glass-sheen"></div>
+                <i class="bi bi-hand-thumbs-up stat-watermark"></i>
+                <div class="stat-icon-wrap">
+                    <i class="bi bi-hand-thumbs-up-fill"></i>
                 </div>
-                <div class="fb-stat-icon" style="background: rgba(34, 197, 94, 0.12); color: #22c55e;">
-                    <i class="bi bi-hand-thumbs-up"></i>
+                <div class="stat-value">{{ number_format($positif) }}</div>
+                <div class="stat-label">Puas / Terbantu</div>
+                <div class="stat-pill">
+                    <i class="bi bi-check-circle-fill"></i>
+                    <span>Jawaban Akurat</span>
                 </div>
             </div>
         </div>
 
-        {{-- Negatif (Kurang) --}}
+        {{-- Card 3: Negatif --}}
         <div class="col-12 col-sm-6 col-xl-3">
-            <div class="fb-stat-card d-flex align-items-center justify-content-between">
-                <div>
-                    <div class="text-muted small fw-semibold text-uppercase tracking-wide mb-1">Kurang Membantu</div>
-                    <div class="fs-2 fw-bolder text-danger">{{ number_format($negatif) }}</div>
-                    <div class="small text-muted mt-1"><i class="bi bi-hand-thumbs-down-fill text-danger me-1"></i>Perlu evaluasi</div>
+            <div class="card stat-card bg-grad-rose">
+                <div class="card-glass-sheen"></div>
+                <i class="bi bi-hand-thumbs-down stat-watermark"></i>
+                <div class="stat-icon-wrap">
+                    <i class="bi bi-hand-thumbs-down-fill"></i>
                 </div>
-                <div class="fb-stat-icon" style="background: rgba(239, 68, 68, 0.12); color: #ef4444;">
-                    <i class="bi bi-hand-thumbs-down"></i>
+                <div class="stat-value">{{ number_format($negatif) }}</div>
+                <div class="stat-label">Kurang Membantu</div>
+                <div class="stat-pill">
+                    <i class="bi bi-exclamation-triangle-fill"></i>
+                    <span>Perlu Evaluasi</span>
                 </div>
             </div>
         </div>
 
-        {{-- Tingkat Kepuasan --}}
+        {{-- Card 4: Kepuasan AI --}}
         <div class="col-12 col-sm-6 col-xl-3">
-            <div class="fb-stat-card">
-                <div class="d-flex align-items-center justify-content-between mb-2">
-                    <div>
-                        <div class="text-muted small fw-semibold text-uppercase tracking-wide mb-1">Kepuasan AI</div>
-                        <div class="fs-2 fw-bolder {{ $rate >= 75 ? 'text-success' : ($rate >= 50 ? 'text-warning' : 'text-danger') }}">
-                            {{ $rate }}%
-                        </div>
-                    </div>
-                    <div class="fb-stat-icon" style="background: rgba(245, 158, 11, 0.12); color: #f59e0b;">
-                        <i class="bi bi-stars"></i>
-                    </div>
+            <div class="card stat-card bg-grad-amber">
+                <div class="card-glass-sheen"></div>
+                <i class="bi bi-stars stat-watermark"></i>
+                <div class="stat-icon-wrap">
+                    <i class="bi bi-lightning-charge-fill"></i>
                 </div>
-                <div class="satisfaction-bar">
-                    <div class="satisfaction-bar-fill bg-success" style="width: {{ $rate }}%;"></div>
-                    <div class="satisfaction-bar-fill bg-danger" style="width: {{ 100 - $rate }}%;"></div>
-                </div>
-                <div class="d-flex justify-content-between text-muted" style="font-size: 0.72rem; margin-top: 4px;">
-                    <span>👍 {{ $positif }}</span>
-                    <span>👎 {{ $negatif }}</span>
+                <div class="stat-value">{{ $rate }}%</div>
+                <div class="stat-label">Tingkat Kepuasan</div>
+                <div class="stat-pill">
+                    <i class="bi bi-graph-up-arrow"></i>
+                    <span>{{ $positif }} Positif / {{ $negatif }} Negatif</span>
                 </div>
             </div>
         </div>
     </div>
 
-    {{-- ── 2. BREAKDOWN PER MODUL & PERINGATAN MODUL BUTUH EVALUASI ── --}}
+    {{-- ── 2. BREAKDOWN PER MODUL & EVALUASI SEGERA ── --}}
     <div class="row g-3">
-        {{-- Kolom Kiri: Breakdown Kepuasan Per Modul SOP --}}
+        {{-- Kolom Kiri: Breakdown Kepuasan Per Modul --}}
         <div class="col-12 col-lg-8">
-            <div class="card shadow-sm border-0 rounded-4 h-100">
-                <div class="card-header bg-transparent border-0 pt-4 px-4 pb-2 d-flex align-items-center justify-content-between">
+            <div class="card cika-glass-card h-100 p-4">
+                <div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
                     <div>
-                        <h6 class="fw-bold mb-1 d-flex align-items-center gap-2">
-                            <i class="bi bi-bar-chart-steps text-primary"></i>
+                        <h6 class="fw-bold mb-1 d-flex align-items-center gap-2 text-white">
+                            <span class="p-2 rounded-3 bg-primary bg-opacity-25 text-primary">
+                                <i class="bi bi-bar-chart-fill"></i>
+                            </span>
                             Tingkat Kepuasan per Modul SOP
                         </h6>
-                        <p class="text-muted small mb-0">Performa akurasi jawaban CIKA berdasarkan feedback teknisi per modul</p>
+                        <small class="text-muted">Akurasi jawaban CIKA berdasarkan respon teknisi di Telegram</small>
                     </div>
-                    <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-2 py-1 rounded-pill small">
-                        {{ $moduleStats->count() }} Modul Terdampak
+                    <span class="badge bg-secondary bg-opacity-25 text-light border border-secondary border-opacity-25 px-3 py-2 rounded-pill font-monospace" style="font-size: .75rem;">
+                        {{ $moduleStats->count() }} Modul
                     </span>
                 </div>
-                <div class="card-body px-4 pb-4">
-                    @if($moduleStats->isEmpty())
-                        <div class="text-center py-5 text-muted">
-                            <i class="bi bi-inbox fs-1 d-block mb-2 text-secondary opacity-50"></i>
-                            Belum ada feedback yang masuk dari teknisi Telegram.
-                        </div>
-                    @else
-                        <div class="d-flex flex-column gap-3 mt-2">
-                            @foreach($moduleStats as $ms)
-                                @php
-                                    $satRate = $ms->satisfaction_rate;
-                                    $colorClass = $satRate >= 75 ? 'bg-success' : ($satRate >= 50 ? 'bg-warning' : 'bg-danger');
-                                    $textColor = $satRate >= 75 ? 'text-success' : ($satRate >= 50 ? 'text-warning' : 'text-danger');
-                                @endphp
-                                <div class="p-3 rounded-3 border" style="background: rgba(248, 250, 252, 0.6);">
-                                    <div class="d-flex align-items-center justify-content-between mb-2 flex-wrap gap-2">
-                                        <div class="d-flex align-items-center gap-2">
-                                            <span class="badge bg-secondary-subtle text-secondary border font-monospace">{{ $ms->module_code }}</span>
-                                            <span class="fw-semibold">{{ $ms->module_name }}</span>
-                                        </div>
-                                        <div class="d-flex align-items-center gap-3">
-                                            <span class="small text-muted">
-                                                <i class="bi bi-hand-thumbs-up text-success"></i> {{ $ms->total_positif }}
-                                                &nbsp;|&nbsp;
-                                                <i class="bi bi-hand-thumbs-down text-danger"></i> {{ $ms->total_negatif }}
-                                            </span>
-                                            <span class="fw-bold {{ $textColor }}">{{ $satRate }}%</span>
-                                        </div>
+
+                @if($moduleStats->isEmpty())
+                    <div class="text-center py-5 text-muted">
+                        <i class="bi bi-inbox fs-1 d-block mb-2 opacity-50"></i>
+                        Belum ada data feedback per modul.
+                    </div>
+                @else
+                    <div class="d-flex flex-column gap-2 mt-2">
+                        @foreach($moduleStats as $ms)
+                            @php
+                                $sat = (float) $ms->satisfaction_rate;
+                                $barColor = $sat >= 75 ? '#10b981' : ($sat >= 50 ? '#f59e0b' : '#ef4444');
+                            @endphp
+                            <div class="module-item-box">
+                                <div class="d-flex align-items-center justify-content-between mb-2 flex-wrap gap-2">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="badge bg-dark bg-opacity-75 text-info border border-info border-opacity-25 font-monospace px-2 py-1">
+                                            {{ $ms->module_code }}
+                                        </span>
+                                        <span class="fw-bold text-white small">{{ $ms->module_name }}</span>
                                     </div>
-                                    <div class="satisfaction-bar" style="height: 6px;">
-                                        <div class="satisfaction-bar-fill {{ $colorClass }}" style="width: {{ $satRate }}%;"></div>
+                                    <div class="d-flex align-items-center gap-3">
+                                        <span class="small font-monospace text-muted">
+                                            <span class="text-success"><i class="bi bi-hand-thumbs-up-fill"></i> {{ $ms->total_positif }}</span>
+                                            <span class="mx-1 text-secondary">|</span>
+                                            <span class="text-danger"><i class="bi bi-hand-thumbs-down-fill"></i> {{ $ms->total_negatif }}</span>
+                                        </span>
+                                        <span class="fw-bold px-2 py-1 rounded small" style="color: {{ $barColor }}; background: rgba(255,255,255,0.06);">
+                                            {{ $sat }}%
+                                        </span>
                                     </div>
                                 </div>
-                            @endforeach
-                        </div>
-                    @endif
-                </div>
+                                <div class="progress-track">
+                                    <div style="height: 100%; width: {{ $sat }}%; background: {{ $barColor }}; border-radius: 10px; transition: width 0.6s ease;"></div>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                @endif
             </div>
         </div>
 
-        {{-- Kolom Kanan: Sinyal Modul Butuh Evaluasi (Negatif Terbanyak) --}}
+        {{-- Kolom Kanan: Perlu Evaluasi Segera --}}
         <div class="col-12 col-lg-4">
-            <div class="card shadow-sm border-0 rounded-4 h-100">
-                <div class="card-header bg-transparent border-0 pt-4 px-4 pb-2">
-                    <h6 class="fw-bold mb-1 d-flex align-items-center gap-2 text-danger">
+            <div class="card cika-glass-card h-100 p-4">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <span class="p-2 rounded-3 bg-danger bg-opacity-25 text-danger">
                         <i class="bi bi-exclamation-triangle-fill"></i>
-                        Perlu Evaluasi Segera
-                    </h6>
-                    <p class="text-muted small mb-0">Modul yang sering dinilai "Kurang Membantu" (👎)</p>
+                    </span>
+                    <div>
+                        <h6 class="fw-bold mb-0 text-danger">Perlu Evaluasi Segera</h6>
+                        <small class="text-muted">Modul dengan suara negatif (👎)</small>
+                    </div>
                 </div>
-                <div class="card-body px-4 pb-4">
-                    @if($needAttention->isEmpty())
-                        <div class="text-center py-5 text-muted">
-                            <div class="rounded-circle bg-success-subtle text-success d-inline-flex p-3 mb-3">
-                                <i class="bi bi-shield-check fs-2"></i>
-                            </div>
-                            <div class="fw-semibold text-body">Semua Modul Berjalan Baik!</div>
-                            <small class="text-muted">Tidak ada modul dengan laporan komplain negatif yang menumpuk.</small>
-                        </div>
-                    @else
-                        <div class="d-flex flex-column gap-3">
-                            @foreach($needAttention as $na)
-                                <div class="border border-danger-subtle bg-danger-subtle bg-opacity-10 rounded-3 p-3">
-                                    <div class="d-flex align-items-center justify-content-between mb-1">
-                                        <span class="badge bg-danger text-white font-monospace">{{ $na->module_code }}</span>
-                                        <span class="badge bg-danger-subtle text-danger fw-bold">
-                                            <i class="bi bi-hand-thumbs-down-fill"></i> {{ $na->total_negatif }} Suara Negatif
-                                        </span>
-                                    </div>
-                                    <div class="fw-semibold small text-body mb-2">{{ $na->module_name }}</div>
-                                    <div class="small text-muted d-flex align-items-center gap-1">
-                                        <i class="bi bi-info-circle"></i> Kepuasan hanya <strong>{{ $na->satisfaction_rate }}%</strong>
-                                    </div>
+
+                @if($needAttention->isEmpty())
+                    <div class="text-center py-5 text-muted">
+                        <i class="bi bi-shield-check text-success fs-1 d-block mb-2"></i>
+                        <span class="text-white fw-bold d-block">Semua Aman!</span>
+                        <small class="text-secondary">Tidak ada modul dengan akumulasi respon negatif.</small>
+                    </div>
+                @else
+                    <div class="d-flex flex-column gap-2">
+                        @foreach($needAttention as $na)
+                            <div class="attention-box">
+                                <div class="d-flex align-items-center justify-content-between mb-2">
+                                    <span class="badge bg-danger text-white font-monospace">{{ $na->module_code }}</span>
+                                    <span class="badge bg-danger bg-opacity-25 text-danger border border-danger border-opacity-25 fw-bold">
+                                        <i class="bi bi-hand-thumbs-down-fill"></i> {{ $na->total_negatif }} Negatif
+                                    </span>
                                 </div>
-                            @endforeach
-                        </div>
-                    @endif
-                </div>
+                                <div class="text-white fw-bold small mb-2">{{ $na->module_name }}</div>
+                                <div class="d-flex align-items-center justify-content-between small text-muted">
+                                    <span>Tingkat Kepuasan:</span>
+                                    <span class="text-warning fw-bold">{{ $na->satisfaction_rate }}%</span>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                @endif
             </div>
         </div>
     </div>
 
-    {{-- ── 3. FILTER & TABEL DAFTAR FEEDBACK DETAIL ── --}}
-    <div class="card shadow-sm border-0 rounded-4 overflow-hidden">
-        <div class="card-header bg-transparent border-0 pt-4 px-4 pb-3">
-            <div class="d-flex flex-column flex-md-row md-align-items-center justify-content-between gap-3">
-                <div>
-                    <h6 class="fw-bold mb-1 d-flex align-items-center gap-2">
-                        <i class="bi bi-list-check text-primary"></i>
-                        Daftar Suara Masuk (Feedback Log)
-                    </h6>
-                    <p class="text-muted small mb-0">Riwayat klik tombol Membantu / Kurang dari bot Telegram</p>
-                </div>
-
-                {{-- Filter controls --}}
-                <form method="GET" action="{{ route('feedback.index') }}" class="d-flex align-items-center gap-2 flex-wrap">
-                    {{-- Filter Rating --}}
-                    <select name="rating" class="form-select form-select-sm" style="width: auto;" onchange="this.form.submit()">
-                        <option value="">Semua Rating</option>
-                        <option value="1" {{ $ratingFilter === '1' ? 'selected' : '' }}>👍 Positif Saja</option>
-                        <option value="0" {{ $ratingFilter === '0' ? 'selected' : '' }}>👎 Negatif Saja</option>
-                    </select>
-
-                    {{-- Filter Modul --}}
-                    <select name="module_id" class="form-select form-select-sm" style="width: auto; max-width: 200px;" onchange="this.form.submit()">
-                        <option value="">Semua Modul</option>
-                        @foreach($allModules as $mod)
-                            <option value="{{ $mod->id }}" {{ $moduleIdFilter == $mod->id ? 'selected' : '' }}>
-                                [{{ $mod->code }}] {{ Str::limit($mod->name, 22) }}
-                            </option>
-                        @endforeach
-                    </select>
-
-                    @if($ratingFilter !== null && $ratingFilter !== '' || $moduleIdFilter)
-                        <a href="{{ route('feedback.index') }}" class="btn btn-sm btn-outline-secondary">
-                            <i class="bi bi-x-circle"></i> Reset
-                        </a>
-                    @endif
-                </form>
+    {{-- ── 3. FILTER & DAFTAR LOG FEEDBACK ── --}}
+    <div class="card cika-glass-card p-4">
+        <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-3">
+            <div>
+                <h6 class="fw-bold mb-1 text-white d-flex align-items-center gap-2">
+                    <i class="bi bi-list-stars text-primary"></i>
+                    Daftar Suara Masuk (Feedback Log)
+                </h6>
+                <small class="text-muted">Riwayat klik respon teknisi dari bot Telegram</small>
             </div>
+
+            {{-- Filter Form --}}
+            <form method="GET" action="{{ route('feedback.index') }}" class="d-flex align-items-center gap-2 flex-wrap">
+                <select name="rating" class="form-select form-select-sm bg-dark text-white border-secondary" style="width: auto;" onchange="this.form.submit()">
+                    <option value="">Semua Rating</option>
+                    <option value="1" {{ $ratingFilter === '1' ? 'selected' : '' }}>👍 Positif Saja</option>
+                    <option value="0" {{ $ratingFilter === '0' ? 'selected' : '' }}>👎 Negatif Saja</option>
+                </select>
+
+                <select name="module_id" class="form-select form-select-sm bg-dark text-white border-secondary" style="width: auto; max-width: 220px;" onchange="this.form.submit()">
+                    <option value="">Semua Modul</option>
+                    @foreach($allModules as $mod)
+                        <option value="{{ $mod->id }}" {{ $moduleIdFilter == $mod->id ? 'selected' : '' }}>
+                            [{{ $mod->code }}] {{ Str::limit($mod->name, 22) }}
+                        </option>
+                    @endforeach
+                </select>
+
+                @if($ratingFilter !== null && $ratingFilter !== '' || $moduleIdFilter)
+                    <a href="{{ route('feedback.index') }}" class="btn btn-sm btn-outline-secondary">
+                        <i class="bi bi-x-circle"></i> Reset
+                    </a>
+                @endif
+            </form>
         </div>
 
         <div class="table-responsive">
-            <table class="table table-hover align-middle mb-0 table-feedback">
+            <table class="table table-dark-custom align-middle mb-0">
                 <thead>
                     <tr>
-                        <th class="ps-4" style="width: 160px;">Waktu</th>
-                        <th style="min-width: 250px;">Pertanyaan Teknisi</th>
-                        <th style="min-width: 200px;">Modul Acuan</th>
-                        <th style="width: 140px;">Rating</th>
-                        <th style="width: 180px;">User Telegram</th>
+                        <th style="width: 140px;">WAKTU</th>
+                        <th>PERTANYAAN TEKNISI</th>
+                        <th style="width: 240px;">MODUL ACUAN</th>
+                        <th style="width: 130px;">RATING</th>
+                        <th style="width: 180px;">USER TELEGRAM</th>
                     </tr>
                 </thead>
                 <tbody>
                 @forelse ($feedbacks as $fb)
                     <tr>
-                        <td class="ps-4 text-muted small">
-                            <i class="bi bi-clock me-1 opacity-75"></i>
+                        <td class="text-muted small">
+                            <i class="bi bi-clock me-1"></i>
                             {{ $fb->created_at?->format('d M Y') }}
-                            <div class="text-secondary small">{{ $fb->created_at?->format('H:i:s') }}</div>
+                            <div class="text-secondary small font-monospace">{{ $fb->created_at?->format('H:i:s') }}</div>
                         </td>
                         <td>
-                            <div class="fw-semibold text-body" style="line-height: 1.4;">
+                            <div class="fw-bold text-white mb-1" style="line-height: 1.4;">
                                 {{ $fb->chatLog->question ?? '-' }}
                             </div>
                             @if(!empty($fb->chatLog->answer))
-                                <div class="text-muted small text-truncate mt-1" style="max-width: 480px;">
-                                    <i class="bi bi-reply-fill rotate-180 text-secondary me-1"></i>
-                                    {{ Str::limit($fb->chatLog->answer, 100) }}
+                                <div class="text-secondary small text-truncate" style="max-width: 520px;">
+                                    <i class="bi bi-arrow-return-right me-1 text-primary"></i>
+                                    {{ Str::limit($fb->chatLog->answer, 110) }}
                                 </div>
                             @endif
                         </td>
                         <td>
                             @if($fb->chatLog && $fb->chatLog->module)
                                 <div class="d-flex align-items-center gap-2">
-                                    <span class="badge bg-primary-subtle text-primary border border-primary-subtle font-monospace">
+                                    <span class="badge bg-primary bg-opacity-25 text-primary border border-primary border-opacity-25 font-monospace">
                                         {{ $fb->chatLog->module->code }}
                                     </span>
-                                    <span class="small text-truncate" style="max-width: 160px;">
+                                    <span class="small text-truncate text-light" style="max-width: 150px;">
                                         {{ $fb->chatLog->module->name }}
                                     </span>
                                 </div>
                             @else
-                                <span class="badge bg-secondary-subtle text-secondary border font-monospace">NON-SOP / Umum</span>
+                                <span class="badge bg-secondary bg-opacity-25 text-secondary border border-secondary border-opacity-25 font-monospace">
+                                    NON-SOP / Umum
+                                </span>
                             @endif
                         </td>
                         <td>
                             @if ($fb->rating === 1)
-                                <span class="badge-rating-pos d-inline-flex align-items-center gap-1">
-                                    <i class="bi bi-hand-thumbs-up-fill"></i> Membantu
+                                <span class="badge bg-success bg-opacity-25 text-success border border-success border-opacity-25 px-2 py-1 rounded-pill small fw-bold">
+                                    <i class="bi bi-hand-thumbs-up-fill me-1"></i> Membantu
                                 </span>
                             @else
-                                <span class="badge-rating-neg d-inline-flex align-items-center gap-1">
-                                    <i class="bi bi-hand-thumbs-down-fill"></i> Kurang
+                                <span class="badge bg-danger bg-opacity-25 text-danger border border-danger border-opacity-25 px-2 py-1 rounded-pill small fw-bold">
+                                    <i class="bi bi-hand-thumbs-down-fill me-1"></i> Kurang
                                 </span>
                             @endif
                         </td>
-                        <td class="text-muted small">
+                        <td class="small">
                             @if($fb->chatLog && $fb->chatLog->username)
-                                <div class="fw-semibold text-primary">&#64;{{ $fb->chatLog->username }}</div>
+                                <div class="fw-bold text-info">&#64;{{ $fb->chatLog->username }}</div>
                             @endif
-                            <div class="font-monospace small text-secondary">
+                            <div class="font-monospace text-secondary" style="font-size: .75rem;">
                                 ID: {{ $fb->telegram_user_id ?: ($fb->chatLog->telegram_user_id ?? '-') }}
                             </div>
                         </td>
@@ -370,7 +487,7 @@
                 @empty
                     <tr>
                         <td colspan="5" class="text-center text-muted py-5">
-                            <i class="bi bi-emoji-smile fs-2 d-block mb-2 text-secondary opacity-50"></i>
+                            <i class="bi bi-chat-heart fs-2 d-block mb-2 opacity-50"></i>
                             Tidak ada data feedback yang cocok dengan kriteria filter.
                         </td>
                     </tr>
@@ -380,7 +497,7 @@
         </div>
 
         @if($feedbacks->hasPages())
-            <div class="card-footer bg-transparent border-0 py-3 px-4 d-flex justify-content-end">
+            <div class="d-flex justify-content-end mt-4">
                 {{ $feedbacks->links() }}
             </div>
         @endif
