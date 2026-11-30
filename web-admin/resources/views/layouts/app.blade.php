@@ -5,6 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'Dashboard') — CIKA Admin</title>
     <link rel="icon" type="image/png" href="{{ asset('images/cika-icon.png') }}">
+    {{-- DNS preconnect untuk mempercepat load CDN & Google Fonts --}}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -329,9 +333,9 @@
         /* ─── TOPBAR (NAVBAR) TRANSPARAN DENGAN BLUR KACA ─── */
         .topbar {
             height: var(--topbar-height);
-            background: rgba(241, 245, 249, 0.75);
-            backdrop-filter: blur(18px) saturate(180%);
-            -webkit-backdrop-filter: blur(18px) saturate(180%);
+            background: rgba(241, 245, 249, 0.92);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
             border-bottom: 1px solid rgba(203, 213, 225, 0.7);
             display: flex; 
             align-items: center;
@@ -418,20 +422,15 @@
             box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
         }
 
-        /* ─── EFEK ANIMASI PERPINDAHAN HALAMAN / RENDER KONTEN (FLUID STAGGERED REVEAL) ─── */
+        /* ─── EFEK ANIMASI PERPINDAHAN HALAMAN / RENDER KONTEN (FLUID REVEAL) ─── */
         @keyframes pageReveal {
             0% {
                 opacity: 0;
-                transform: translateY(18px) scale(0.995);
-                filter: blur(4px);
-            }
-            60% {
-                filter: blur(0);
+                transform: translateY(12px);
             }
             100% {
                 opacity: 1;
-                transform: translateY(0) scale(1);
-                filter: blur(0);
+                transform: translateY(0);
             }
         }
 
@@ -439,29 +438,30 @@
             flex: 1; 
             overflow-y: auto; 
             padding: 24px; 
-            animation: pageReveal 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+            animation: pageReveal 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+            will-change: opacity, transform;
         }
 
         /* Staggered cascade reveal untuk elemen berurutan di dalam main content */
         .main-content > .row:nth-child(1),
         .main-content > .card:nth-child(1),
         .main-content > .alert:nth-child(1) {
-            animation: pageReveal 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.04s both;
+            animation: pageReveal 0.32s cubic-bezier(0.16, 1, 0.3, 1) 0.03s both;
         }
 
         .main-content > .row:nth-child(2),
         .main-content > .card:nth-child(2) {
-            animation: pageReveal 0.44s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+            animation: pageReveal 0.35s cubic-bezier(0.16, 1, 0.3, 1) 0.07s both;
         }
 
         .main-content > .row:nth-child(3),
         .main-content > .card:nth-child(3) {
-            animation: pageReveal 0.46s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both;
+            animation: pageReveal 0.37s cubic-bezier(0.16, 1, 0.3, 1) 0.11s both;
         }
 
         .main-content > .row:nth-child(4),
         .main-content > .card:nth-child(4) {
-            animation: pageReveal 0.48s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both;
+            animation: pageReveal 0.38s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
         }
 
         /* ─── ALERTS ─── */

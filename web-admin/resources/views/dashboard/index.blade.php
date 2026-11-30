@@ -62,14 +62,12 @@
         top: 16px;
         width: 46px;
         height: 46px;
-        background: rgba(255, 255, 255, 0.18);
-        border: 1.5px solid rgba(255, 255, 255, 0.32);
+        background: rgba(255, 255, 255, 0.22);
+        border: 1.5px solid rgba(255, 255, 255, 0.35);
         border-radius: 14px;
         display: flex;
         align-items: center;
         justify-content: center;
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
         font-size: 1.45rem;
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
         transition: all 0.35s ease;
@@ -77,7 +75,7 @@
 
     .stat-card:hover .stat-icon-wrap {
         transform: scale(1.14) rotate(8deg);
-        background: rgba(255, 255, 255, 0.28);
+        background: rgba(255, 255, 255, 0.32);
         box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
     }
 
@@ -110,12 +108,11 @@
         gap: 6px;
         font-size: 0.68rem;
         font-weight: 700;
-        background: rgba(255, 255, 255, 0.2);
-        border: 1px solid rgba(255, 255, 255, 0.28);
+        background: rgba(255, 255, 255, 0.22);
+        border: 1px solid rgba(255, 255, 255, 0.3);
         padding: 3px 10px;
         border-radius: 20px;
         margin-top: 14px;
-        backdrop-filter: blur(6px);
         letter-spacing: 0.04em;
         text-transform: uppercase;
         position: relative;
