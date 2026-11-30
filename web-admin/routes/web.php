@@ -35,7 +35,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/processing', [DocumentController::class, 'processing'])->name('processing.index');
     Route::get('/chunks', [ChunkController::class, 'index'])->name('chunks.index');
     Route::get('/chat-logs', [ChatLogController::class, 'index'])->name('chat-logs.index');
+    Route::get('/chat-logs/export', [ChatLogController::class, 'export'])->name('chat-logs.export');
     Route::get('/unanswered-questions', [ChatLogController::class, 'unanswered'])->name('chat-logs.unanswered');
+    Route::get('/unanswered-questions/export', [ChatLogController::class, 'exportUnanswered'])->name('chat-logs.unanswered.export');
     Route::get('/feedback', [FeedbackListController::class, 'index'])->name('feedback.index');
     Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
