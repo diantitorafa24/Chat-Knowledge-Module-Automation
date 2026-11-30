@@ -24,27 +24,40 @@ class ChatLogController extends Controller
     }
 
     /**
-     * Export seluruh chat log ke file Excel (.xlsx) dengan format tabel rapi.
+     * Export seluruh chat log ke file Excel (.xlsx) dengan format tabel rapi dan filter tanggal.
      */
     public function export(Request $request): BinaryFileResponse
     {
-        return $this->downloadExcel(false);
+        return $this->downloadExcel(false, $request->query('start_date'), $request->query('end_date'));
     }
 
     /**
-     * Export hanya pertanyaan unanswered (belum terjawab) ke Excel (.xlsx).
+     * Export hanya pertanyaan unanswered (belum terjawab) ke Excel (.xlsx) dengan filter tanggal.
      */
     public function exportUnanswered(Request $request): BinaryFileResponse
     {
-        return $this->downloadExcel(true);
+        return $this->downloadExcel(true, $request->query('start_date'), $request->query('end_date'));
     }
 
     /**
      * Helper download Excel dengan styling tabel berkelas dan bebas error format.
      */
-    private function downloadExcel(bool $unansweredOnly): BinaryFileResponse
+    private function downloadExcel(bool $unansweredOnly, ?string $startDate = null, ?string $endDate = null): BinaryFileResponse
     {
-        $filename = ($unansweredOnly ? 'cika_unanswered_' : 'cika_chat_logs_') . date('Y-m-d_His') . '.xlsx';
+        $prefix = $unansweredOnly ? 'cika_unanswered_' : 'cika_chat_logs_';
+        
+        $dateSuffix = '';
+        if ($startDate && $endDate) {
+            $dateSuffix = "_{$startDate}_sd_{$endDate}";
+        } elseif ($startDate) {
+            $dateSuffix = "_dari_{$startDate}";
+        } elseif ($endDate) {
+            $dateSuffix = "_sampai_{$endDate}";
+        } else {
+            $dateSuffix = '_all_' . date('Y-m-d');
+        }
+
+        $filename = $prefix . date('Ymd_His') . $dateSuffix . '.xlsx';
         $sheetTitle = $unansweredOnly ? 'Unanswered' : 'Chat Logs';
 
         $headers = [
@@ -67,6 +80,13 @@ class ChatLogController extends Controller
         $query = ChatLog::with(['module', 'feedback'])->latest();
         if ($unansweredOnly) {
             $query->where('is_answered', false);
+        }
+
+        if ($startDate) {
+            $query->whereDate('created_at', '>=', $startDate);
+        }
+        if ($endDate) {
+            $query->whereDate('created_at', '<=', $endDate);
         }
 
         // Generator untuk membaca data secara efisien tanpa lonjakan memori RAM
@@ -97,6 +117,7 @@ class ChatLogController extends Controller
             }
         };
 
-        return SimpleExcelService::download($filename, $sheetTitle, $headers, $widths, $generator());
+        // Tinggi baris diseragamkan 300 point sesuai permintaan pengguna
+        return SimpleExcelService::download($filename, $sheetTitle, $headers, $widths, $generator(), 300);
     }
 }

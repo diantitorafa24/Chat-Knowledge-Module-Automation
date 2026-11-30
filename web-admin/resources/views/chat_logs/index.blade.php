@@ -24,19 +24,16 @@
         <p class="text-muted small mb-0">Total: <strong>{{ $logs->total() }}</strong> percakapan tercatat dari bot Telegram CIKA</p>
     </div>
     <div class="d-flex align-items-center gap-2 flex-wrap">
+        <button type="button" class="btn btn-sm btn-success d-flex align-items-center gap-2" data-bs-toggle="modal" data-bs-target="#exportExcelModal" title="Pilih rentang tanggal dan unduh file Excel (.xlsx)">
+            <i class="bi bi-file-earmark-excel-fill"></i>
+            <span>Export Excel (.xlsx)</span>
+        </button>
+
         @if ($unansweredOnly)
-            <a href="{{ route('chat-logs.unanswered.export') }}" class="btn btn-sm btn-success d-flex align-items-center gap-2" title="Unduh daftar pertanyaan belum terjawab ke file Excel (.xlsx) berformat tabel rapi">
-                <i class="bi bi-file-earmark-excel-fill"></i>
-                <span>Export Excel (.xlsx)</span>
-            </a>
             <a href="{{ route('chat-logs.index') }}" class="btn btn-sm btn-outline-secondary">
                 <i class="bi bi-chat-left-text me-1"></i> Semua Chat
             </a>
         @else
-            <a href="{{ route('chat-logs.export') }}" class="btn btn-sm btn-success d-flex align-items-center gap-2" title="Unduh seluruh riwayat chat ke file Excel (.xlsx) berformat tabel rapi">
-                <i class="bi bi-file-earmark-excel-fill"></i>
-                <span>Export Excel (.xlsx)</span>
-            </a>
             <a href="{{ route('chat-logs.unanswered') }}" class="btn btn-sm btn-outline-warning">
                 <i class="bi bi-exclamation-circle me-1"></i> Filter Unanswered
             </a>
@@ -123,6 +120,71 @@
 
 {{ $logs->links() }}
 
+{{-- ── MODAL PILIH TANGGAL EXPORT EXCEL ── --}}
+<div class="modal fade" id="exportExcelModal" tabindex="-1" aria-labelledby="exportExcelModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <form method="GET" action="{{ $unansweredOnly ? route('chat-logs.unanswered.export') : route('chat-logs.export') }}">
+                <div class="modal-header border-bottom">
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="rounded-3 p-2 bg-success text-white d-flex align-items-center justify-content-center" style="width:36px;height:36px;">
+                            <i class="bi bi-file-earmark-excel-fill fs-5"></i>
+                        </div>
+                        <div>
+                            <h6 class="modal-title fw-bold mb-0" id="exportExcelModalLabel">Export Data Excel (.xlsx)</h6>
+                            <small class="text-muted">Pilih rentang tanggal atau unduh seluruhnya</small>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body py-3">
+                    {{-- Quick Range Presets --}}
+                    <label class="form-label small fw-bold text-muted mb-2">Pilihan Cepat Rentang Waktu:</label>
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                        <button type="button" class="btn btn-sm btn-outline-primary" onclick="setPresetRange('all')">
+                            <i class="bi bi-infinity"></i> Semua Data
+                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-primary" onclick="setPresetRange('today')">
+                            <i class="bi bi-calendar-event"></i> Hari Ini
+                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-primary" onclick="setPresetRange('7days')">
+                            <i class="bi bi-calendar-week"></i> 7 Hari Terakhir
+                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-primary" onclick="setPresetRange('this_month')">
+                            <i class="bi bi-calendar-month"></i> Bulan Ini
+                        </button>
+                    </div>
+
+                    {{-- Datepickers --}}
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label for="exportStartDate" class="form-label small fw-bold">Dari Tanggal:</label>
+                            <input type="date" name="start_date" id="exportStartDate" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-6">
+                            <label for="exportEndDate" class="form-label small fw-bold">Sampai Tanggal:</label>
+                            <input type="date" name="end_date" id="exportEndDate" class="form-control form-control-sm">
+                        </div>
+                    </div>
+
+                    <div class="alert alert-info py-2 px-3 mb-0 small d-flex align-items-center gap-2">
+                        <i class="bi bi-info-circle-fill fs-5 text-primary"></i>
+                        <div>
+                            File berformat <strong>.xlsx</strong> dengan tinggi baris rata <strong>300 pt</strong> dan teks rapi terbungkus (wrap text).
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-top bg-light">
+                    <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="submit" class="btn btn-sm btn-success d-flex align-items-center gap-2" onclick="closeModalAfterDownload()">
+                        <i class="bi bi-download"></i> Unduh File Excel (.xlsx)
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
 @push('scripts')
 <script>
     function copyAnswer(btn) {
@@ -136,6 +198,46 @@
         }).catch(err => {
             console.error('Gagal menyalin:', err);
         });
+    }
+
+    function setPresetRange(type) {
+        const startInput = document.getElementById('exportStartDate');
+        const endInput = document.getElementById('exportEndDate');
+        const today = new Date();
+        
+        function toLocalDateString(d) {
+            const year = d.getFullYear();
+            const month = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        if (type === 'all') {
+            startInput.value = '';
+            endInput.value = '';
+        } else if (type === 'today') {
+            startInput.value = toLocalDateString(today);
+            endInput.value = toLocalDateString(today);
+        } else if (type === '7days') {
+            const past = new Date();
+            past.setDate(today.getDate() - 7);
+            startInput.value = toLocalDateString(past);
+            endInput.value = toLocalDateString(today);
+        } else if (type === 'this_month') {
+            const firstDay = new Date(today.getFullYear(), today.getMonth(), 1);
+            startInput.value = toLocalDateString(firstDay);
+            endInput.value = toLocalDateString(today);
+        }
+    }
+
+    function closeModalAfterDownload() {
+        setTimeout(() => {
+            const modalEl = document.getElementById('exportExcelModal');
+            if (modalEl) {
+                const modal = bootstrap.Modal.getInstance(modalEl);
+                if (modal) modal.hide();
+            }
+        }, 600);
     }
 </script>
 @endpush

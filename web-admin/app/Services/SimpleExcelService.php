@@ -15,9 +15,10 @@ class SimpleExcelService
      * @param array $headers Daftar judul kolom ['ID', 'Waktu', ...]
      * @param array $widths Lebar kolom dalam karakter Excel [8, 20, 35, ...]
      * @param iterable $rows Generator / Array baris data
+     * @param int $rowHeight Tinggi setiap baris data dalam point Excel (default: 300)
      * @return BinaryFileResponse
      */
-    public static function download(string $filename, string $sheetTitle, array $headers, array $widths, iterable $rows): BinaryFileResponse
+    public static function download(string $filename, string $sheetTitle, array $headers, array $widths, iterable $rows, int $rowHeight = 300): BinaryFileResponse
     {
         $tempPath = tempnam(sys_get_temp_dir(), 'cika_xlsx_');
         $zip = new ZipArchive();
@@ -101,7 +102,7 @@ class SimpleExcelService
         $zip->addFromString('xl/styles.xml', $styles);
 
         // 6. xl/worksheets/sheet1.xml
-        $sheetXml = self::buildSheetXml($headers, $widths, $rows);
+        $sheetXml = self::buildSheetXml($headers, $widths, $rows, $rowHeight);
         $zip->addFromString('xl/worksheets/sheet1.xml', $sheetXml);
 
         $zip->close();
@@ -114,7 +115,7 @@ class SimpleExcelService
         ])->deleteFileAfterSend(true);
     }
 
-    private static function buildSheetXml(array $headers, array $widths, iterable $rows): string
+    private static function buildSheetXml(array $headers, array $widths, iterable $rows, int $rowHeight = 300): string
     {
         $xml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' . "\n";
         $xml .= '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' . "\n";
@@ -138,11 +139,11 @@ class SimpleExcelService
         }
         $xml .= "        </row>\n";
 
-        // Data Rows
+        // Data Rows (Tinggi baris diseragamkan sesuai permintaan user, misal: 300pt)
         $rowNum = 2;
         foreach ($rows as $row) {
             $styleId = ($rowNum % 2 === 0) ? '2' : '3';
-            $xml .= "        <row r=\"{$rowNum}\">\n";
+            $xml .= "        <row r=\"{$rowNum}\" ht=\"{$rowHeight}\" customHeight=\"1\">\n";
 
             foreach (array_values($row) as $colIdx => $val) {
                 $cellRef = self::colLetter($colIdx) . $rowNum;
