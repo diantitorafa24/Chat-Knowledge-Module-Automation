@@ -29,7 +29,8 @@
 
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
-            background: #f8f9fb;
+            background: #eaedf2;
+            background-color: #eaedf2;
             margin: 0;
             overflow: hidden;
             color: #1e293b;
@@ -328,12 +329,13 @@
             flex-direction: column; 
             overflow: hidden; 
             position: relative;
+            background-color: #eaedf2;
         }
 
         /* ─── TOPBAR (NAVBAR) TRANSPARAN DENGAN BLUR KACA ─── */
         .topbar {
             height: var(--topbar-height);
-            background: rgba(248, 249, 251, 0.92);
+            background: rgba(234, 237, 242, 0.92);
             backdrop-filter: blur(6px);
             -webkit-backdrop-filter: blur(6px);
             border-bottom: 1px solid rgba(203, 213, 225, 0.7);
