@@ -125,83 +125,131 @@
         background: linear-gradient(135deg, #b45309 0%, #d97706 50%, #f59e0b 100%); 
     }
 
-    /* Glass card styling */
+    /* Light mode default container (putih bersih) */
     .cika-glass-card {
-        border-radius: 18px !important;
-        border: 1px solid rgba(255, 255, 255, 0.08) !important;
-        background: #111827;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        border-radius: 20px !important;
+        border: 1px solid rgba(226, 232, 240, 0.9) !important;
+        background: #ffffff;
+        box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.04), 0 12px 28px -4px rgba(15, 23, 42, 0.06);
     }
 
-    [data-bs-theme="light"] .cika-glass-card {
-        background: #ffffff;
-        border-color: rgba(226, 232, 240, 0.9) !important;
-        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+    .cika-section-title {
+        color: #0f172a;
+    }
+
+    html.dark-mode .cika-glass-card {
+        border: 1px solid rgba(255, 255, 255, 0.08) !important;
+        background: #111827 !important;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35) !important;
+    }
+
+    html.dark-mode .cika-section-title {
+        color: #f8fafc;
     }
 
     /* Progress bar styling */
     .progress-track {
         height: 7px;
         border-radius: 10px;
-        background: rgba(255, 255, 255, 0.08);
+        background: #e2e8f0;
         overflow: hidden;
     }
-    [data-bs-theme="light"] .progress-track {
-        background: #e2e8f0;
+    html.dark-mode .progress-track {
+        background: rgba(255, 255, 255, 0.08);
     }
 
     .module-item-box {
         padding: 14px 16px;
         border-radius: 14px;
-        border: 1px solid rgba(255, 255, 255, 0.07);
-        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid #e2e8f0;
+        background: #f8fafc;
         transition: all 0.2s ease;
     }
     .module-item-box:hover {
+        background: #f1f5f9;
+        border-color: #cbd5e1;
+    }
+    .module-item-title {
+        color: #1e293b;
+    }
+    .module-code-badge {
+        background: #e0f2fe;
+        color: #0369a1;
+        border: 1px solid #bae6fd;
+    }
+    .module-rate-pill {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+    }
+
+    html.dark-mode .module-item-box {
+        border-color: rgba(255, 255, 255, 0.07);
+        background: rgba(255, 255, 255, 0.02);
+    }
+    html.dark-mode .module-item-box:hover {
         background: rgba(255, 255, 255, 0.04);
         border-color: rgba(255, 255, 255, 0.12);
     }
-    [data-bs-theme="light"] .module-item-box {
-        background: #f8fafc;
-        border-color: #e2e8f0;
+    html.dark-mode .module-item-title {
+        color: #f1f5f9;
     }
-    [data-bs-theme="light"] .module-item-box:hover {
-        background: #f1f5f9;
-        border-color: #cbd5e1;
+    html.dark-mode .module-code-badge {
+        background: rgba(15, 23, 42, 0.85);
+        color: #38bdf8;
+        border-color: rgba(56, 189, 248, 0.25);
+    }
+    html.dark-mode .module-rate-pill {
+        background: rgba(255, 255, 255, 0.06);
+        border-color: transparent;
     }
 
     /* Alert attention box */
     .attention-box {
         border-radius: 14px;
         padding: 14px 16px;
-        border: 1px solid rgba(239, 68, 68, 0.3);
+        border: 1px solid rgba(239, 68, 68, 0.25);
+        background: #fef2f2;
+    }
+    .attention-title {
+        color: #1e293b;
+    }
+    html.dark-mode .attention-box {
+        border-color: rgba(239, 68, 68, 0.3);
         background: rgba(239, 68, 68, 0.08);
     }
+    html.dark-mode .attention-title {
+        color: #f8fafc;
+    }
 
-    /* Table dark styling */
-    .table-dark-custom th {
+    /* Table styling */
+    .table-feedback-custom th {
         font-size: 0.72rem;
         text-transform: uppercase;
         letter-spacing: 0.06em;
         font-weight: 700;
-        color: #94a3b8;
+        color: #64748b;
         background: transparent;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        border-bottom: 1px solid #e2e8f0;
         padding: 14px 16px;
     }
-    .table-dark-custom td {
+    .table-feedback-custom td {
         padding: 14px 16px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        border-bottom: 1px solid #f1f5f9;
+        color: #1e293b;
+    }
+    html.dark-mode .table-feedback-custom th {
+        color: #94a3b8;
+        border-bottom-color: rgba(255, 255, 255, 0.08);
+    }
+    html.dark-mode .table-feedback-custom td {
+        border-bottom-color: rgba(255, 255, 255, 0.05);
         color: #e2e8f0;
     }
-    [data-bs-theme="light"] .table-dark-custom th {
-        color: #64748b;
-        border-bottom-color: #e2e8f0;
-    }
-    [data-bs-theme="light"] .table-dark-custom td {
-        color: #1e293b;
-        border-bottom-color: #f1f5f9;
-    }
+
+    .fb-question-text { color: #0f172a; }
+    .fb-module-name { color: #334155; }
+    html.dark-mode .fb-question-text { color: #f8fafc; }
+    html.dark-mode .fb-module-name { color: #e2e8f0; }
 </style>
 @endpush
 
@@ -286,15 +334,15 @@
             <div class="card cika-glass-card h-100 p-4">
                 <div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
                     <div>
-                        <h6 class="fw-bold mb-1 d-flex align-items-center gap-2 text-white">
-                            <span class="p-2 rounded-3 bg-primary bg-opacity-25 text-primary">
+                        <h6 class="fw-bold mb-1 d-flex align-items-center gap-2 cika-section-title">
+                            <span class="p-2 rounded-3 bg-primary bg-opacity-15 text-primary">
                                 <i class="bi bi-bar-chart-fill"></i>
                             </span>
                             Tingkat Kepuasan per Modul SOP
                         </h6>
                         <small class="text-muted">Akurasi jawaban CIKA berdasarkan respon teknisi di Telegram</small>
                     </div>
-                    <span class="badge bg-secondary bg-opacity-25 text-light border border-secondary border-opacity-25 px-3 py-2 rounded-pill font-monospace" style="font-size: .75rem;">
+                    <span class="badge bg-secondary bg-opacity-15 text-secondary border border-secondary border-opacity-25 px-3 py-2 rounded-pill font-monospace" style="font-size: .75rem;">
                         {{ $moduleStats->count() }} Modul
                     </span>
                 </div>
@@ -314,10 +362,10 @@
                             <div class="module-item-box">
                                 <div class="d-flex align-items-center justify-content-between mb-2 flex-wrap gap-2">
                                     <div class="d-flex align-items-center gap-2">
-                                        <span class="badge bg-dark bg-opacity-75 text-info border border-info border-opacity-25 font-monospace px-2 py-1">
+                                        <span class="badge module-code-badge font-monospace px-2 py-1">
                                             {{ $ms->module_code }}
                                         </span>
-                                        <span class="fw-bold text-white small">{{ $ms->module_name }}</span>
+                                        <span class="fw-bold module-item-title small">{{ $ms->module_name }}</span>
                                     </div>
                                     <div class="d-flex align-items-center gap-3">
                                         <span class="small font-monospace text-muted">
@@ -325,7 +373,7 @@
                                             <span class="mx-1 text-secondary">|</span>
                                             <span class="text-danger"><i class="bi bi-hand-thumbs-down-fill"></i> {{ $ms->total_negatif }}</span>
                                         </span>
-                                        <span class="fw-bold px-2 py-1 rounded small" style="color: {{ $barColor }}; background: rgba(255,255,255,0.06);">
+                                        <span class="fw-bold px-2 py-1 rounded small module-rate-pill" style="color: {{ $barColor }};">
                                             {{ $sat }}%
                                         </span>
                                     </div>
@@ -344,7 +392,7 @@
         <div class="col-12 col-lg-4">
             <div class="card cika-glass-card h-100 p-4">
                 <div class="d-flex align-items-center gap-2 mb-3">
-                    <span class="p-2 rounded-3 bg-danger bg-opacity-25 text-danger">
+                    <span class="p-2 rounded-3 bg-danger bg-opacity-15 text-danger">
                         <i class="bi bi-exclamation-triangle-fill"></i>
                     </span>
                     <div>
@@ -356,8 +404,8 @@
                 @if($needAttention->isEmpty())
                     <div class="text-center py-5 text-muted">
                         <i class="bi bi-shield-check text-success fs-1 d-block mb-2"></i>
-                        <span class="text-white fw-bold d-block">Semua Aman!</span>
-                        <small class="text-secondary">Tidak ada modul dengan akumulasi respon negatif.</small>
+                        <span class="cika-section-title fw-bold d-block">Semua Aman!</span>
+                        <small class="text-muted">Tidak ada modul dengan akumulasi respon negatif.</small>
                     </div>
                 @else
                     <div class="d-flex flex-column gap-2">
@@ -365,11 +413,11 @@
                             <div class="attention-box">
                                 <div class="d-flex align-items-center justify-content-between mb-2">
                                     <span class="badge bg-danger text-white font-monospace">{{ $na->module_code }}</span>
-                                    <span class="badge bg-danger bg-opacity-25 text-danger border border-danger border-opacity-25 fw-bold">
+                                    <span class="badge bg-danger bg-opacity-15 text-danger border border-danger border-opacity-25 fw-bold">
                                         <i class="bi bi-hand-thumbs-down-fill"></i> {{ $na->total_negatif }} Negatif
                                     </span>
                                 </div>
-                                <div class="text-white fw-bold small mb-2">{{ $na->module_name }}</div>
+                                <div class="attention-title fw-bold small mb-2">{{ $na->module_name }}</div>
                                 <div class="d-flex align-items-center justify-content-between small text-muted">
                                     <span>Tingkat Kepuasan:</span>
                                     <span class="text-warning fw-bold">{{ $na->satisfaction_rate }}%</span>
@@ -386,7 +434,7 @@
     <div class="card cika-glass-card p-4">
         <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-3">
             <div>
-                <h6 class="fw-bold mb-1 text-white d-flex align-items-center gap-2">
+                <h6 class="fw-bold mb-1 cika-section-title d-flex align-items-center gap-2">
                     <i class="bi bi-list-stars text-primary"></i>
                     Daftar Suara Masuk (Feedback Log)
                 </h6>
@@ -395,13 +443,13 @@
 
             {{-- Filter Form --}}
             <form method="GET" action="{{ route('feedback.index') }}" class="d-flex align-items-center gap-2 flex-wrap">
-                <select name="rating" class="form-select form-select-sm bg-dark text-white border-secondary" style="width: auto;" onchange="this.form.submit()">
+                <select name="rating" class="form-select form-select-sm" style="width: auto;" onchange="this.form.submit()">
                     <option value="">Semua Rating</option>
                     <option value="1" {{ $ratingFilter === '1' ? 'selected' : '' }}>👍 Positif Saja</option>
                     <option value="0" {{ $ratingFilter === '0' ? 'selected' : '' }}>👎 Negatif Saja</option>
                 </select>
 
-                <select name="module_id" class="form-select form-select-sm bg-dark text-white border-secondary" style="width: auto; max-width: 220px;" onchange="this.form.submit()">
+                <select name="module_id" class="form-select form-select-sm" style="width: auto; max-width: 220px;" onchange="this.form.submit()">
                     <option value="">Semua Modul</option>
                     @foreach($allModules as $mod)
                         <option value="{{ $mod->id }}" {{ $moduleIdFilter == $mod->id ? 'selected' : '' }}>
@@ -419,7 +467,7 @@
         </div>
 
         <div class="table-responsive">
-            <table class="table table-dark-custom align-middle mb-0">
+            <table class="table table-feedback-custom align-middle mb-0">
                 <thead>
                     <tr>
                         <th style="width: 140px;">WAKTU</th>
@@ -438,11 +486,11 @@
                             <div class="text-secondary small font-monospace">{{ $fb->created_at?->format('H:i:s') }}</div>
                         </td>
                         <td>
-                            <div class="fw-bold text-white mb-1" style="line-height: 1.4;">
+                            <div class="fw-bold fb-question-text mb-1" style="line-height: 1.4;">
                                 {{ $fb->chatLog->question ?? '-' }}
                             </div>
                             @if(!empty($fb->chatLog->answer))
-                                <div class="text-secondary small text-truncate" style="max-width: 520px;">
+                                <div class="text-muted small text-truncate" style="max-width: 520px;">
                                     <i class="bi bi-arrow-return-right me-1 text-primary"></i>
                                     {{ Str::limit($fb->chatLog->answer, 110) }}
                                 </div>
@@ -451,35 +499,35 @@
                         <td>
                             @if($fb->chatLog && $fb->chatLog->module)
                                 <div class="d-flex align-items-center gap-2">
-                                    <span class="badge bg-primary bg-opacity-25 text-primary border border-primary border-opacity-25 font-monospace">
+                                    <span class="badge bg-primary bg-opacity-15 text-primary border border-primary border-opacity-25 font-monospace">
                                         {{ $fb->chatLog->module->code }}
                                     </span>
-                                    <span class="small text-truncate text-light" style="max-width: 150px;">
+                                    <span class="small text-truncate fb-module-name" style="max-width: 150px;">
                                         {{ $fb->chatLog->module->name }}
                                     </span>
                                 </div>
                             @else
-                                <span class="badge bg-secondary bg-opacity-25 text-secondary border border-secondary border-opacity-25 font-monospace">
+                                <span class="badge bg-secondary bg-opacity-15 text-secondary border border-secondary border-opacity-25 font-monospace">
                                     NON-SOP / Umum
                                 </span>
                             @endif
                         </td>
                         <td>
                             @if ($fb->rating === 1)
-                                <span class="badge bg-success bg-opacity-25 text-success border border-success border-opacity-25 px-2 py-1 rounded-pill small fw-bold">
+                                <span class="badge bg-success bg-opacity-15 text-success border border-success border-opacity-25 px-2 py-1 rounded-pill small fw-bold">
                                     <i class="bi bi-hand-thumbs-up-fill me-1"></i> Membantu
                                 </span>
                             @else
-                                <span class="badge bg-danger bg-opacity-25 text-danger border border-danger border-opacity-25 px-2 py-1 rounded-pill small fw-bold">
+                                <span class="badge bg-danger bg-opacity-15 text-danger border border-danger border-opacity-25 px-2 py-1 rounded-pill small fw-bold">
                                     <i class="bi bi-hand-thumbs-down-fill me-1"></i> Kurang
                                 </span>
                             @endif
                         </td>
                         <td class="small">
                             @if($fb->chatLog && $fb->chatLog->username)
-                                <div class="fw-bold text-info">&#64;{{ $fb->chatLog->username }}</div>
+                                <div class="fw-bold text-primary">&#64;{{ $fb->chatLog->username }}</div>
                             @endif
-                            <div class="font-monospace text-secondary" style="font-size: .75rem;">
+                            <div class="font-monospace text-muted" style="font-size: .75rem;">
                                 ID: {{ $fb->telegram_user_id ?: ($fb->chatLog->telegram_user_id ?? '-') }}
                             </div>
                         </td>
