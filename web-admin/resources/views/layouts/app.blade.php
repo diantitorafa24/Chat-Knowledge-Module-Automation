@@ -922,7 +922,9 @@
     /* ══════════════════════════════════════════════════════════
        CIKA LUXURY DARK THEME (NON-DESTRUCTIVE OVERRIDES)
        ══════════════════════════════════════════════════════════ */
-    html.dark-mode body {
+    html.dark-mode body,
+    html.dark-mode .main-area,
+    html.dark-mode .main-content {
         background: #090e1a !important;
         color: #f1f5f9 !important;
     }
